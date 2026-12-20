@@ -395,15 +395,15 @@
       color: var(--muted);
     }
 
-    /* ---------- Waitlist ---------- */
-    .waitlist {
+    /* ---------- Reach Out ---------- */
+    .reach-out {
       background: var(--black);
       color: var(--paper);
     }
-    .waitlist .eyebrow { color: #bdbdbd; }
-    .waitlist .section-head { border-bottom-color: #2a2a2a; }
-    .waitlist .section-head p { color: #c8c8c8; }
-    .waitlist :focus-visible { outline-color: #ffffff; }
+    .reach-out .eyebrow { color: #bdbdbd; }
+    .reach-out .section-head { border-bottom-color: #2a2a2a; }
+    .reach-out .section-head p { color: #c8c8c8; }
+    .reach-out :focus-visible { outline-color: #ffffff; }
 
     .form {
       display: grid;
@@ -662,7 +662,7 @@
           <li><a href="#philosophy">Philosophy</a></li>
           <li><a href="#day">The Day</a></li>
           <li><a href="#tour">2027 Tour</a></li>
-          <li><a href="#enroll">Enroll</a></li>
+          <li><a href="#contact">Reach Out</a></li>
         </ul>
       </nav>
       <a class="nav-cta" href="#tour">Open Enrollment</a>
@@ -675,7 +675,7 @@
       <a href="#day">The Day</a>
       <a href="#tour">2027 Tour</a>
       <a href="#tour">Open Enrollment</a>
-      <a href="#enroll">Enroll</a>
+      <a href="#contact">Reach Out</a>
     </div>
   </header>
 
@@ -691,7 +691,7 @@
         <p class="hero-meta">A focused, full-day live immersion hosted by Kyle Armour. Eight to twelve hours, in person, touring city to city across 2027.</p>
         <div class="hero-actions">
           <a class="btn" href="#tour">See 2027 Dates</a>
-          <a class="btn btn-ghost" href="#enroll">Enroll</a>
+          <a class="btn btn-ghost" href="#contact">Reach Out</a>
         </div>
         <div class="hero-rule">
           <div class="hero-stat">
@@ -861,53 +861,35 @@
       </div>
     </section>
 
-    <section class="waitlist" id="enroll">
+    <section class="reach-out" id="contact">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Enrollment</span>
-            <h2>Reserve your interest</h2>
+            <span class="eyebrow">Contact</span>
+            <h2>Reach Out</h2>
           </div>
-          <p>San Juan on January 16 and Chicago on February 6 are open now. Choose any 2027 date and we will write with next steps.</p>
+          <p>Have a question about the day, a city, or bringing Formulated to your town? Send a note.</p>
         </div>
 
-        <form class="form" id="page-enroll-form" novalidate>
-          <div class="field field-span">
-            <label for="page-name">Full Name</label>
+        <form class="form" id="page-contact-form" novalidate>
+          <div class="field">
+            <label for="page-name">Name</label>
             <input id="page-name" name="name" type="text" autocomplete="name" required placeholder="Your name">
           </div>
-          <div class="field field-email">
-            <label for="page-email">Email Address</label>
+          <div class="field">
+            <label for="page-email">Email</label>
             <input id="page-email" name="email" type="email" autocomplete="email" required placeholder="you@email.com">
           </div>
           <div class="field field-span">
-            <label for="page-phone">Phone Number <span class="optional">Optional</span></label>
-            <input id="page-phone" name="phone" type="tel" autocomplete="tel" placeholder="Optional">
+            <label for="page-location">Where you're from <span class="optional">Optional</span></label>
+            <input id="page-location" name="location" type="text" autocomplete="address-level2" placeholder="City, State">
           </div>
           <div class="field field-span">
-            <label for="page-event-date">Event Date &amp; City</label>
-            <select id="page-event-date" name="event_date" required>
-              <option value="">Select a date</option>
-              <option value="2027-01-16">Sat, Jan 16, 2027 — San Juan, PR</option>
-              <option value="2027-02-06">Sat, Feb 6, 2027 — Chicago, IL</option>
-              <option value="2027-03-20">Sat, Mar 20, 2027 — San Juan, PR</option>
-              <option value="2027-04-17">Sat, Apr 17, 2027 — Miami, FL</option>
-              <option value="2027-05-15">Sat, May 15, 2027 — Austin, TX</option>
-              <option value="2027-06-12">Sat, Jun 12, 2027 — Los Angeles, CA</option>
-              <option value="2027-07-10">Sat, Jul 10, 2027 — New York City, NY</option>
-              <option value="2027-08-07">Sat, Aug 7, 2027 — San Diego, CA</option>
-              <option value="2027-09-04">Sat, Sep 4, 2027 — Chicago, IL</option>
-              <option value="2027-10-09">Sat, Oct 9, 2027 — Nashville, TN</option>
-              <option value="2027-11-06">Sat, Nov 6, 2027 — Phoenix, AZ</option>
-              <option value="2027-12-04">Sat, Dec 4, 2027 — Denver, CO</option>
-            </select>
+            <label for="page-message">Message</label>
+            <textarea id="page-message" name="message" rows="4" required placeholder="Ask a question or say hello"></textarea>
           </div>
-          <div class="field field-span">
-            <label for="page-message">What are you hoping to get out of the day? <span class="optional">Optional</span></label>
-            <textarea id="page-message" name="message" rows="4" placeholder="A short note is welcome."></textarea>
-          </div>
-          <button class="btn" type="submit">Send Enrollment</button>
-          <p class="form-note">This form sends your details to the Making Meaning team. No ticket is reserved until enrollment is confirmed.</p>
+          <button class="btn" type="submit">Send Note</button>
+          <p class="form-note">This form sends your note to the Making Meaning team.</p>
           <div class="form-status" id="page-form-status" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -997,7 +979,7 @@
       var modalKicker = document.getElementById("modal-kicker");
       var modalLead = document.getElementById("modal-lead");
       var modalForm = document.getElementById("modal-enroll-form");
-      var pageForm = document.getElementById("page-enroll-form");
+      var pageForm = document.getElementById("page-contact-form");
       var lastFocus = null;
 
       function findDate(id) {
@@ -1125,15 +1107,97 @@
 
       function mailtoFallback(payload) {
         var subject = encodeURIComponent(payload._subject);
-        var body = encodeURIComponent(
-          "Name: " + payload.name + "\n" +
-          "Email: " + payload.email + "\n" +
-          "Phone: " + (payload.phone || "(none)") + "\n" +
-          "Event: " + payload.event_date + "\n" +
-          "Enrollment type: " + payload.enrollment_type + "\n\n" +
-          (payload.message || "")
-        );
+        var lines = [
+          "Name: " + payload.name,
+          "Email: " + payload.email
+        ];
+        if (payload.phone !== undefined) lines.push("Phone: " + (payload.phone || "(none)"));
+        if (payload.location !== undefined) lines.push("Where you're from: " + (payload.location || "(none)"));
+        if (payload.event_date) lines.push("Event: " + payload.event_date);
+        if (payload.enrollment_type) lines.push("Enrollment type: " + payload.enrollment_type);
+        lines.push("", payload.message || "");
+        var body = encodeURIComponent(lines.join("\n"));
         return '<a href="mailto:kylearmour@gmail.com?subject=' + subject + "&body=" + body + '">Email kylearmour@gmail.com with your details</a>';
+      }
+
+      function sendPayload(payload, form, statusEl, submitBtn, defaultLabel, successMessage, onSuccess) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending…";
+        }
+        showStatus(statusEl, "Sending your note…", false);
+
+        fetch(ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify(payload)
+        }).then(function (response) {
+          return response.json().then(function (data) {
+            return { ok: response.ok, data: data };
+          }).catch(function () {
+            return { ok: response.ok, data: null };
+          });
+        }).then(function (result) {
+          var success = result.ok && (!result.data || result.data.success === true || result.data.success === "true");
+          if (!success) throw new Error("Request failed");
+          form.reset();
+          if (typeof onSuccess === "function") onSuccess();
+          showStatus(statusEl, successMessage, false);
+        }).catch(function () {
+          showStatus(
+            statusEl,
+            "We could not send this automatically. " + mailtoFallback(payload) + " so your inquiry is not lost.",
+            true
+          );
+        }).then(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = defaultLabel;
+          }
+        });
+      }
+
+      function bindContactForm(form, statusEl) {
+        if (!form || !statusEl) return;
+        var submitBtn = form.querySelector('button[type="submit"]');
+        var defaultLabel = submitBtn ? submitBtn.textContent : "Send Note";
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var name = form.elements.namedItem("name").value.trim();
+          var email = form.elements.namedItem("email").value.trim();
+          var location = form.elements.namedItem("location").value.trim();
+          var message = form.elements.namedItem("message").value.trim();
+
+          if (!name) {
+            showStatus(statusEl, "Please enter your name.", true);
+            form.elements.namedItem("name").focus();
+            return;
+          }
+          if (!email || email.indexOf("@") === -1) {
+            showStatus(statusEl, "Please enter a valid email address.", true);
+            form.elements.namedItem("email").focus();
+            return;
+          }
+          if (!message) {
+            showStatus(statusEl, "Please enter a message.", true);
+            form.elements.namedItem("message").focus();
+            return;
+          }
+
+          sendPayload({
+            name: name,
+            email: email,
+            location: location,
+            message: message,
+            _subject: "Formulated Inquiry — Reach Out",
+            _template: "table",
+            _captcha: "false"
+          }, form, statusEl, submitBtn, defaultLabel, "Thank you. Your note was sent. We will write back soon.");
+        });
       }
 
       function bindForm(form, statusEl) {
@@ -1166,7 +1230,7 @@
             return;
           }
 
-          var payload = {
+          sendPayload({
             name: name,
             email: email,
             phone: phone,
@@ -1176,50 +1240,14 @@
             _subject: "Formulated Enrollment — " + item.city + " (" + item.shortDate + ")",
             _template: "table",
             _captcha: "false"
-          };
-
-          if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = "Sending…";
-          }
-          showStatus(statusEl, "Sending your enrollment…", false);
-
-          fetch(ENDPOINT, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json"
-            },
-            body: JSON.stringify(payload)
-          }).then(function (response) {
-            return response.json().then(function (data) {
-              return { ok: response.ok, data: data };
-            }).catch(function () {
-              return { ok: response.ok, data: null };
-            });
-          }).then(function (result) {
-            var success = result.ok && (!result.data || result.data.success === true || result.data.success === "true");
-            if (!success) throw new Error("Request failed");
-            form.reset();
-            if (form === modalForm) updateModalHeader(item.id);
-            if (form.event_date && form.id === "modal-enroll-form") form.event_date.value = item.id;
-            showStatus(statusEl, "Thank you. Your enrollment note was sent. We will write with next steps.", false);
-          }).catch(function () {
-            showStatus(
-              statusEl,
-              "We could not send this automatically. " + mailtoFallback(payload) + " so your inquiry is not lost.",
-              true
-            );
-          }).then(function () {
-            if (submitBtn) {
-              submitBtn.disabled = false;
-              submitBtn.textContent = defaultLabel;
-            }
+          }, form, statusEl, submitBtn, defaultLabel, "Thank you. Your enrollment note was sent. We will write with next steps.", function () {
+            updateModalHeader(item.id);
+            form.event_date.value = item.id;
           });
         });
       }
 
-      bindForm(pageForm, document.getElementById("page-form-status"));
+      bindContactForm(pageForm, document.getElementById("page-form-status"));
       bindForm(modalForm, document.getElementById("modal-form-status"));
     })();
   </script>
