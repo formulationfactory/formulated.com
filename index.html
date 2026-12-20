@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Formulated Presents: Making Meaning</title>
-  <meta name="description" content="Making Meaning is a full-day live immersion hosted by Kyle Armour under Formulated. Touring city to city across 2027. Join the waitlist.">
+  <meta name="description" content="Making Meaning is a full-day live immersion hosted by Kyle Armour under Formulated. Touring city to city across 2027. Open enrollment for Chicago and San Juan.">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://formulated.com/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-family='Inter,Arial,sans-serif' font-size='16'%3EF%3C/text%3E%3C/svg%3E">
   <style>
     :root {
@@ -43,7 +43,7 @@
 
     img { max-width: 100%; display: block; }
     a { color: inherit; }
-    button, input, select { font: inherit; color: inherit; }
+    button, input, select, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; }
 
     :focus-visible {
@@ -329,8 +329,12 @@
       color: var(--faint);
       padding-top: 0;
     }
-    .tour-table td:first-child { width: 46%; padding-right: 16px; }
+    .tour-table td:first-child { width: 38%; padding-right: 16px; }
+    .tour-table td:nth-child(2) { width: 28%; padding-right: 16px; }
     .tour-city { font-weight: 500; }
+    .tour-table th:last-child,
+    .tour-action { text-align: right; }
+    .tour-action { white-space: nowrap; }
     .tour-tag {
       display: block;
       margin-top: 6px;
@@ -343,6 +347,43 @@
     .tour-tag.opening {
       color: var(--ink);
       font-weight: 600;
+    }
+    .enroll-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1px solid var(--black);
+      background: transparent;
+      color: var(--black);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .enroll-btn:hover { background: var(--black); color: var(--paper); }
+    .enroll-open {
+      background: var(--black);
+      color: var(--paper);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      min-height: 44px;
+      padding: 0 18px;
+    }
+    .enroll-open:hover { background: #2a2a2a; color: var(--paper); }
+    .enroll-soon {
+      border-color: var(--black);
+      background: transparent;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .enroll-soon:hover {
+      background: var(--black);
+      color: var(--paper);
+      text-decoration: none;
     }
     .tour-note {
       margin-top: 20px;
@@ -374,7 +415,8 @@
       color: #c8c8c8;
     }
     .field input,
-    .field select {
+    .field select,
+    .field textarea {
       width: 100%;
       min-height: 50px;
       padding: 0 14px;
@@ -384,17 +426,119 @@
       border-radius: 0;
       appearance: none;
     }
+    .field textarea {
+      min-height: 120px;
+      padding: 12px 14px;
+      resize: vertical;
+    }
     .field select {
       background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%);
       background-position: calc(100% - 18px) 22px, calc(100% - 12px) 22px;
       background-size: 6px 6px, 6px 6px;
       background-repeat: no-repeat;
     }
-    .field input::placeholder { color: #8a8a8a; }
+    .field input::placeholder,
+    .field textarea::placeholder { color: #8a8a8a; }
     .field input:focus,
-    .field select:focus {
+    .field select:focus,
+    .field textarea:focus {
       outline: none;
       border-color: #ffffff;
+    }
+    .field .optional {
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #8a8a8a;
+    }
+    .form-status a { color: inherit; }
+    .btn[disabled] { opacity: 0.65; cursor: wait; }
+
+    /* ---------- Enrollment modal ---------- */
+    body.modal-open { overflow: hidden; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-y: auto;
+      background: rgba(10, 10, 10, 0.72);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(100%, 560px);
+      margin: auto;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--black);
+      padding: 28px 24px 32px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      font-size: 24px;
+      line-height: 1;
+    }
+    .modal-close:hover { background: var(--black); color: var(--paper); border-color: var(--black); }
+    .modal h2 {
+      font-size: clamp(22px, 4vw, 28px);
+      max-width: none;
+      padding-right: 40px;
+      margin: 10px 0 8px;
+    }
+    .modal-lead {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+    .modal .form { max-width: none; gap: 12px; }
+    .modal .field { gap: 6px; }
+    .modal .field label { color: var(--muted); }
+    .modal .field .optional { color: var(--faint); }
+    .modal .field input,
+    .modal .field select,
+    .modal .field textarea {
+      background-color: var(--paper);
+      border-color: var(--line);
+      color: var(--ink);
+      min-height: 46px;
+    }
+    .modal .field textarea { min-height: 88px; }
+    .modal .field select {
+      background-color: var(--paper);
+      background-image: linear-gradient(45deg, transparent 50%, #111 50%), linear-gradient(135deg, #111 50%, transparent 50%);
+      background-position: calc(100% - 18px) 20px, calc(100% - 12px) 20px;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+    }
+    .modal .field input::placeholder,
+    .modal .field textarea::placeholder { color: #8a8a8a; }
+    .modal .field input:focus,
+    .modal .field select:focus,
+    .modal .field textarea:focus { border-color: var(--black); }
+    .modal .form .btn {
+      background: var(--black);
+      color: var(--paper);
+      border-color: var(--black);
+      width: 100%;
+    }
+    .modal .form .btn:hover { background: #2a2a2a; }
+    .modal .form-note { color: var(--muted); }
+    .modal .form-status {
+      border-color: var(--line);
+      color: var(--ink);
+    }
+    .modal .form-status.error {
+      border-color: var(--black);
+      background: var(--paper-soft);
     }
     .form .btn {
       background: var(--paper);
@@ -452,12 +596,45 @@
       .section-head { grid-template-columns: 1fr 1fr; align-items: end; }
       .philosophy-grid { grid-template-columns: 1.1fr 0.9fr; gap: 72px; align-items: start; }
       .day-item { grid-template-columns: 72px 220px 1fr; gap: 24px; align-items: start; }
-      .tour-table td:first-child { width: 34%; }
+      .tour-table td:first-child { width: 32%; }
       .form { grid-template-columns: 1fr 1fr; }
+      .form .field-span,
       .form .field-email { grid-column: 1 / -1; }
       .form .btn, .form-note, .form-status { grid-column: 1 / -1; }
       .form .btn { width: auto; justify-self: start; min-width: 200px; }
+      .modal { padding: 36px 36px 40px; }
+      .modal .form .btn { width: auto; }
       .footer-inner { grid-template-columns: 1fr auto; align-items: end; }
+    }
+
+    @media (max-width: 759px) {
+      .tour-table thead { display: none; }
+      .tour-table,
+      .tour-table tbody,
+      .tour-table tr,
+      .tour-table td {
+        display: block;
+        width: 100%;
+      }
+      .tour-table tr {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .tour-table td {
+        border-bottom: 0;
+        padding: 2px 0;
+      }
+      .tour-table td:first-child,
+      .tour-table td:nth-child(2) { width: 100%; padding-right: 0; }
+      .tour-table th:last-child,
+      .tour-action {
+        text-align: left;
+      }
+      .tour-action {
+        margin-top: 12px;
+        white-space: normal;
+      }
+      .enroll-btn { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -476,10 +653,10 @@
           <li><a href="#philosophy">Philosophy</a></li>
           <li><a href="#day">The Day</a></li>
           <li><a href="#tour">2027 Tour</a></li>
-          <li><a href="#waitlist">Join Waitlist</a></li>
+          <li><a href="#enroll">Enroll</a></li>
         </ul>
       </nav>
-      <a class="nav-cta" href="#waitlist">Join Waitlist</a>
+      <a class="nav-cta" href="#tour">Open Enrollment</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
         <span></span>
       </button>
@@ -488,7 +665,8 @@
       <a href="#philosophy">Philosophy</a>
       <a href="#day">The Day</a>
       <a href="#tour">2027 Tour</a>
-      <a href="#waitlist">Join Waitlist</a>
+      <a href="#tour">Open Enrollment</a>
+      <a href="#enroll">Enroll</a>
     </div>
   </header>
 
@@ -503,8 +681,8 @@
         <p class="hero-thesis">People have a deep-set desire they are not acting on. Today we build the courage to take action on our true nature.</p>
         <p class="hero-meta">A focused, full-day live immersion hosted by Kyle Armour. Eight to twelve hours, in person, touring city to city across 2027.</p>
         <div class="hero-actions">
-          <a class="btn" href="#waitlist">Join the Waitlist</a>
-          <a class="btn btn-ghost" href="#tour">See 2027 Dates</a>
+          <a class="btn" href="#tour">See 2027 Dates</a>
+          <a class="btn btn-ghost" href="#enroll">Enroll</a>
         </div>
         <div class="hero-rule">
           <div class="hero-stat">
@@ -584,129 +762,115 @@
             <span class="eyebrow">2027 Tour</span>
             <h2>City to city</h2>
           </div>
-          <p>Each date is a full-day, in-person immersion. Opening dates come first. The rest of the year continues across the tour. Join the waitlist for the city you care about.</p>
+          <p>Each date is a full-day, in-person immersion. Chicago on January 2 and San Juan on January 16 are open for enrollment. The remaining 2027 dates are listed below with enrollment coming soon.</p>
         </div>
         <table class="tour-table">
           <thead>
             <tr>
               <th scope="col">Date</th>
               <th scope="col">City</th>
+              <th scope="col">Enrollment</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>Sat, Jan 2, 2027<span class="tour-tag opening">Opening Date</span></td>
               <td class="tour-city">Chicago, IL</td>
+              <td class="tour-action"><button class="enroll-btn enroll-open" type="button" data-enroll data-date-id="2027-01-02">Open Enrollment</button></td>
             </tr>
             <tr>
               <td>Sat, Jan 16, 2027<span class="tour-tag opening">Opening Date</span></td>
               <td class="tour-city">San Juan, PR</td>
+              <td class="tour-action"><button class="enroll-btn enroll-open" type="button" data-enroll data-date-id="2027-01-16">Open Enrollment</button></td>
             </tr>
             <tr>
               <td>Sat, Feb 6, 2027<span class="tour-tag">2027 Tour Date</span></td>
               <td class="tour-city">Chicago, IL</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-02-06">Enrollment Soon</button></td>
             </tr>
             <tr>
               <td>Sat, Mar 20, 2027<span class="tour-tag">2027 Tour Date</span></td>
               <td class="tour-city">San Juan, PR</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-03-20">Enrollment Soon</button></td>
             </tr>
             <tr>
               <td>Sat, Apr 17, 2027<span class="tour-tag">2027 Tour Date</span></td>
               <td class="tour-city">Miami, FL</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-04-17">Enrollment Soon</button></td>
             </tr>
             <tr>
               <td>Sat, May 15, 2027<span class="tour-tag">2027 Tour Date</span></td>
               <td class="tour-city">Austin, TX</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-05-15">Enrollment Soon</button></td>
             </tr>
             <tr>
               <td>Sat, Jun 12, 2027<span class="tour-tag">2027 Tour Date</span></td>
               <td class="tour-city">Los Angeles, CA</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-06-12">Enrollment Soon</button></td>
             </tr>
             <tr>
               <td>Sat, Jul 10, 2027<span class="tour-tag">2027 Tour Date</span></td>
               <td class="tour-city">New York City, NY</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-07-10">Enrollment Soon</button></td>
             </tr>
             <tr>
               <td>Sat, Aug 7, 2027<span class="tour-tag">2027 Tour Date</span></td>
               <td class="tour-city">San Diego, CA</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-08-07">Enrollment Soon</button></td>
             </tr>
             <tr>
               <td>Sat, Sep 4, 2027<span class="tour-tag">2027 Tour Date</span></td>
               <td class="tour-city">Chicago, IL</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-09-04">Enrollment Soon</button></td>
             </tr>
             <tr>
               <td>Sat, Oct 9, 2027<span class="tour-tag">2027 Tour Date</span></td>
               <td class="tour-city">Nashville, TN</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-10-09">Enrollment Soon</button></td>
             </tr>
             <tr>
               <td>Sat, Nov 6, 2027<span class="tour-tag">2027 Tour Date</span></td>
               <td class="tour-city">Phoenix, AZ</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-11-06">Enrollment Soon</button></td>
             </tr>
             <tr>
               <td>Sat, Dec 4, 2027<span class="tour-tag">2027 Tour Date</span></td>
               <td class="tour-city">Denver, CO</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-12-04">Enrollment Soon</button></td>
             </tr>
           </tbody>
         </table>
-        <p class="tour-note">Dates and cities are planned for 2027. Venue details will be shared with the waitlist.</p>
+        <p class="tour-note">Dates and cities are planned for 2027. Venue details will be shared after you enroll or register interest.</p>
       </div>
     </section>
 
-    <section class="waitlist" id="waitlist">
+    <section class="waitlist" id="enroll">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Waitlist</span>
-            <h2>Tell us your city</h2>
+            <span class="eyebrow">Enrollment</span>
+            <h2>Reserve your interest</h2>
           </div>
-          <p>Leave your email and the city you are most interested in. We will write when registration and venue details are ready.</p>
+          <p>Chicago on January 2 and San Juan on January 16 are open now. Choose any 2027 date and we will write with next steps.</p>
         </div>
 
-        <!--
-          WAITLIST ENDPOINT
-          Set data-endpoint on the form below when you have a provider URL.
-
-          Formspree:
-            data-endpoint="https://formspree.io/f/YOUR_FORM_ID"
-
-          ConvertKit:
-            data-endpoint="https://app.convertkit.com/forms/YOUR_FORM_ID/subscriptions"
-            ConvertKit expects email_address. If you use ConvertKit, you may also
-            rename the email field to email_address, or map it in your form settings.
-
-          Beehiiv:
-            Use the subscribe/action URL from your Beehiiv embed or API form.
-            Field names may need to match Beehiiv’s expected keys.
-
-          Until data-endpoint is set, the form shows a confirmation on this page
-          and does not send the entry anywhere.
-        -->
-        <form class="form" id="waitlist-form" data-endpoint="" novalidate>
+        <form class="form" id="page-enroll-form" novalidate>
+          <div class="field field-span">
+            <label for="page-name">Full Name</label>
+            <input id="page-name" name="name" type="text" autocomplete="name" required placeholder="Your name">
+          </div>
           <div class="field field-email">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@email.com">
+            <label for="page-email">Email Address</label>
+            <input id="page-email" name="email" type="email" autocomplete="email" required placeholder="you@email.com">
           </div>
-          <div class="field">
-            <label for="city">City of interest</label>
-            <select id="city" name="city" required>
-              <option value="">Select a city</option>
-              <option value="Chicago, IL">Chicago, IL</option>
-              <option value="San Juan, PR">San Juan, PR</option>
-              <option value="Miami, FL">Miami, FL</option>
-              <option value="Austin, TX">Austin, TX</option>
-              <option value="Los Angeles, CA">Los Angeles, CA</option>
-              <option value="New York City, NY">New York City, NY</option>
-              <option value="San Diego, CA">San Diego, CA</option>
-              <option value="Nashville, TN">Nashville, TN</option>
-              <option value="Phoenix, AZ">Phoenix, AZ</option>
-              <option value="Denver, CO">Denver, CO</option>
-              <option value="Not sure yet">Not sure yet</option>
-            </select>
+          <div class="field field-span">
+            <label for="page-phone">Phone Number <span class="optional">Optional</span></label>
+            <input id="page-phone" name="phone" type="tel" autocomplete="tel" placeholder="Optional">
           </div>
-          <div class="field">
-            <label for="date">Preferred date</label>
-            <select id="date" name="date">
-              <option value="">Any 2027 date</option>
+          <div class="field field-span">
+            <label for="page-event-date">Event Date &amp; City</label>
+            <select id="page-event-date" name="event_date" required>
+              <option value="">Select a date</option>
               <option value="2027-01-02">Sat, Jan 2, 2027 — Chicago, IL</option>
               <option value="2027-01-16">Sat, Jan 16, 2027 — San Juan, PR</option>
               <option value="2027-02-06">Sat, Feb 6, 2027 — Chicago, IL</option>
@@ -722,13 +886,65 @@
               <option value="2027-12-04">Sat, Dec 4, 2027 — Denver, CO</option>
             </select>
           </div>
-          <button class="btn" type="submit">Join the Waitlist</button>
-          <p class="form-note">No ticket is reserved by this form. It records interest for Making Meaning in 2027.</p>
-          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          <div class="field field-span">
+            <label for="page-message">What are you hoping to get out of the day? <span class="optional">Optional</span></label>
+            <textarea id="page-message" name="message" rows="4" placeholder="A short note is welcome."></textarea>
+          </div>
+          <button class="btn" type="submit">Send Enrollment</button>
+          <p class="form-note">This form sends your details to the Making Meaning team. No ticket is reserved until enrollment is confirmed.</p>
+          <div class="form-status" id="page-form-status" role="status" aria-live="polite"></div>
         </form>
       </div>
     </section>
   </main>
+
+  <div class="modal-backdrop" id="enroll-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <button class="modal-close" type="button" aria-label="Close enrollment form">&times;</button>
+      <span class="eyebrow" id="modal-kicker">Enrollment</span>
+      <h2 id="modal-title">Open Enrollment — Chicago, IL · Jan 2, 2027</h2>
+      <p class="modal-lead">Share your details and we will follow up about this date. You can change the event if you want a different city.</p>
+      <form class="form" id="modal-enroll-form" novalidate>
+        <div class="field field-span">
+          <label for="modal-name">Full Name</label>
+          <input id="modal-name" name="name" type="text" autocomplete="name" required placeholder="Your name">
+        </div>
+        <div class="field field-span">
+          <label for="modal-email">Email Address</label>
+          <input id="modal-email" name="email" type="email" autocomplete="email" required placeholder="you@email.com">
+        </div>
+        <div class="field field-span">
+          <label for="modal-phone">Phone Number <span class="optional">Optional</span></label>
+          <input id="modal-phone" name="phone" type="tel" autocomplete="tel" placeholder="Optional">
+        </div>
+        <div class="field field-span">
+          <label for="modal-event-date">Event Date &amp; City</label>
+          <select id="modal-event-date" name="event_date" required>
+            <option value="2027-01-02">Sat, Jan 2, 2027 — Chicago, IL</option>
+            <option value="2027-01-16">Sat, Jan 16, 2027 — San Juan, PR</option>
+            <option value="2027-02-06">Sat, Feb 6, 2027 — Chicago, IL</option>
+            <option value="2027-03-20">Sat, Mar 20, 2027 — San Juan, PR</option>
+            <option value="2027-04-17">Sat, Apr 17, 2027 — Miami, FL</option>
+            <option value="2027-05-15">Sat, May 15, 2027 — Austin, TX</option>
+            <option value="2027-06-12">Sat, Jun 12, 2027 — Los Angeles, CA</option>
+            <option value="2027-07-10">Sat, Jul 10, 2027 — New York City, NY</option>
+            <option value="2027-08-07">Sat, Aug 7, 2027 — San Diego, CA</option>
+            <option value="2027-09-04">Sat, Sep 4, 2027 — Chicago, IL</option>
+            <option value="2027-10-09">Sat, Oct 9, 2027 — Nashville, TN</option>
+            <option value="2027-11-06">Sat, Nov 6, 2027 — Phoenix, AZ</option>
+            <option value="2027-12-04">Sat, Dec 4, 2027 — Denver, CO</option>
+          </select>
+        </div>
+        <div class="field field-span">
+          <label for="modal-message">What are you hoping to get out of the day? <span class="optional">Optional</span></label>
+          <textarea id="modal-message" name="message" rows="4" placeholder="A short note is welcome."></textarea>
+        </div>
+        <button class="btn" type="submit">Send Enrollment</button>
+        <p class="form-note">Your note goes directly to the Making Meaning team.</p>
+        <div class="form-status" id="modal-form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
 
   <footer>
     <div class="wrap footer-inner">
@@ -742,8 +958,45 @@
 
   <script>
     (function () {
+      var ENDPOINT = "https://formsubmit.co/ajax/kylearmour@gmail.com";
+      var TOUR_DATES = [
+        { id: "2027-01-02", dateLabel: "Sat, Jan 2, 2027", shortDate: "Jan 2, 2027", city: "Chicago, IL", status: "Open Enrollment" },
+        { id: "2027-01-16", dateLabel: "Sat, Jan 16, 2027", shortDate: "Jan 16, 2027", city: "San Juan, PR", status: "Open Enrollment" },
+        { id: "2027-02-06", dateLabel: "Sat, Feb 6, 2027", shortDate: "Feb 6, 2027", city: "Chicago, IL", status: "Enrollment Soon" },
+        { id: "2027-03-20", dateLabel: "Sat, Mar 20, 2027", shortDate: "Mar 20, 2027", city: "San Juan, PR", status: "Enrollment Soon" },
+        { id: "2027-04-17", dateLabel: "Sat, Apr 17, 2027", shortDate: "Apr 17, 2027", city: "Miami, FL", status: "Enrollment Soon" },
+        { id: "2027-05-15", dateLabel: "Sat, May 15, 2027", shortDate: "May 15, 2027", city: "Austin, TX", status: "Enrollment Soon" },
+        { id: "2027-06-12", dateLabel: "Sat, Jun 12, 2027", shortDate: "Jun 12, 2027", city: "Los Angeles, CA", status: "Enrollment Soon" },
+        { id: "2027-07-10", dateLabel: "Sat, Jul 10, 2027", shortDate: "Jul 10, 2027", city: "New York City, NY", status: "Enrollment Soon" },
+        { id: "2027-08-07", dateLabel: "Sat, Aug 7, 2027", shortDate: "Aug 7, 2027", city: "San Diego, CA", status: "Enrollment Soon" },
+        { id: "2027-09-04", dateLabel: "Sat, Sep 4, 2027", shortDate: "Sep 4, 2027", city: "Chicago, IL", status: "Enrollment Soon" },
+        { id: "2027-10-09", dateLabel: "Sat, Oct 9, 2027", shortDate: "Oct 9, 2027", city: "Nashville, TN", status: "Enrollment Soon" },
+        { id: "2027-11-06", dateLabel: "Sat, Nov 6, 2027", shortDate: "Nov 6, 2027", city: "Phoenix, AZ", status: "Enrollment Soon" },
+        { id: "2027-12-04", dateLabel: "Sat, Dec 4, 2027", shortDate: "Dec 4, 2027", city: "Denver, CO", status: "Enrollment Soon" }
+      ];
+
       var menuBtn = document.querySelector(".menu-btn");
       var mobileNav = document.getElementById("mobile-nav");
+      var modalBackdrop = document.getElementById("enroll-modal");
+      var modal = modalBackdrop ? modalBackdrop.querySelector(".modal") : null;
+      var modalTitle = document.getElementById("modal-title");
+      var modalForm = document.getElementById("modal-enroll-form");
+      var pageForm = document.getElementById("page-enroll-form");
+      var lastFocus = null;
+
+      function findDate(id) {
+        for (var i = 0; i < TOUR_DATES.length; i++) {
+          if (TOUR_DATES[i].id === id) return TOUR_DATES[i];
+        }
+        return TOUR_DATES[0];
+      }
+
+      function closeMobileNav() {
+        if (!menuBtn || !mobileNav) return;
+        mobileNav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open menu");
+      }
 
       if (menuBtn && mobileNav) {
         menuBtn.addEventListener("click", function () {
@@ -752,60 +1005,198 @@
           menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
         });
         mobileNav.querySelectorAll("a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            mobileNav.classList.remove("open");
-            menuBtn.setAttribute("aria-expanded", "false");
-            menuBtn.setAttribute("aria-label", "Open menu");
-          });
+          link.addEventListener("click", closeMobileNav);
         });
       }
 
-      var form = document.getElementById("waitlist-form");
-      var statusEl = document.getElementById("form-status");
-      if (!form || !statusEl) return;
+      function getFocusable(container) {
+        return Array.prototype.slice.call(container.querySelectorAll(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        )).filter(function (el) {
+          return !el.hasAttribute("hidden") && el.offsetParent !== null;
+        });
+      }
 
-      function showStatus(message, isError) {
-        statusEl.textContent = message;
+      function updateModalHeader(dateId) {
+        var item = findDate(dateId);
+        if (modalTitle) {
+          modalTitle.textContent = item.status + " — " + item.city + " · " + item.shortDate;
+        }
+      }
+
+      function openModal(dateId, trigger) {
+        if (!modalBackdrop || !modal || !modalForm) return;
+        lastFocus = trigger || document.activeElement;
+        closeMobileNav();
+        var item = findDate(dateId || "2027-01-02");
+        modalForm.reset();
+        modalForm.event_date.value = item.id;
+        updateModalHeader(item.id);
+        var statusEl = document.getElementById("modal-form-status");
+        if (statusEl) {
+          statusEl.className = "form-status";
+          statusEl.textContent = "";
+        }
+        modalBackdrop.hidden = false;
+        modalBackdrop.classList.add("open");
+        document.body.classList.add("modal-open");
+        var firstField = document.getElementById("modal-name");
+        (firstField || modal).focus();
+      }
+
+      function closeModal() {
+        if (!modalBackdrop) return;
+        modalBackdrop.classList.remove("open");
+        modalBackdrop.hidden = true;
+        document.body.classList.remove("modal-open");
+        if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      }
+
+      document.querySelectorAll("[data-enroll]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openModal(btn.getAttribute("data-date-id"), btn);
+        });
+      });
+
+      if (modalBackdrop) {
+        modalBackdrop.addEventListener("click", function (event) {
+          if (event.target === modalBackdrop) closeModal();
+        });
+        var closeBtn = modalBackdrop.querySelector(".modal-close");
+        if (closeBtn) closeBtn.addEventListener("click", closeModal);
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (!modalBackdrop || !modalBackdrop.classList.contains("open")) return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeModal();
+          return;
+        }
+        if (event.key !== "Tab" || !modal) return;
+        var focusable = getFocusable(modal);
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+
+      if (modalForm) {
+        modalForm.event_date.addEventListener("change", function () {
+          updateModalHeader(modalForm.event_date.value);
+        });
+      }
+
+      function showStatus(statusEl, html, isError) {
+        statusEl.innerHTML = html;
         statusEl.classList.add("show");
         statusEl.classList.toggle("error", Boolean(isError));
       }
 
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        var email = form.email.value.trim();
-        var city = form.city.value;
-        var endpoint = (form.getAttribute("data-endpoint") || "").trim();
+      function mailtoFallback(payload) {
+        var subject = encodeURIComponent(payload._subject);
+        var body = encodeURIComponent(
+          "Name: " + payload.name + "\n" +
+          "Email: " + payload.email + "\n" +
+          "Phone: " + (payload.phone || "(none)") + "\n" +
+          "Event: " + payload.event_date + "\n" +
+          "Enrollment type: " + payload.enrollment_type + "\n\n" +
+          (payload.message || "")
+        );
+        return '<a href="mailto:kylearmour@gmail.com?subject=' + subject + "&body=" + body + '">Email kylearmour@gmail.com with your details</a>';
+      }
 
-        if (!email || email.indexOf("@") === -1) {
-          showStatus("Please enter a valid email address.", true);
-          form.email.focus();
-          return;
-        }
-        if (!city) {
-          showStatus("Please choose a city of interest.", true);
-          form.city.focus();
-          return;
-        }
+      function bindForm(form, statusEl) {
+        if (!form || !statusEl) return;
+        var submitBtn = form.querySelector('button[type="submit"]');
+        var defaultLabel = submitBtn ? submitBtn.textContent : "Send Enrollment";
 
-        if (!endpoint) {
-          form.reset();
-          showStatus("You are on the waitlist. We will write when 2027 details are ready.", false);
-          return;
-        }
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var name = form.name.value.trim();
+          var email = form.email.value.trim();
+          var phone = form.phone.value.trim();
+          var dateId = form.event_date.value;
+          var message = form.message.value.trim();
+          var item = findDate(dateId);
 
-        var payload = new FormData(form);
-        fetch(endpoint, {
-          method: "POST",
-          body: payload,
-          headers: { Accept: "application/json" }
-        }).then(function (response) {
-          if (!response.ok) throw new Error("Request failed");
-          form.reset();
-          showStatus("You are on the waitlist. We will write when 2027 details are ready.", false);
-        }).catch(function () {
-          showStatus("Something went wrong. Please try again in a moment.", true);
+          if (!name) {
+            showStatus(statusEl, "Please enter your full name.", true);
+            form.name.focus();
+            return;
+          }
+          if (!email || email.indexOf("@") === -1) {
+            showStatus(statusEl, "Please enter a valid email address.", true);
+            form.email.focus();
+            return;
+          }
+          if (!dateId) {
+            showStatus(statusEl, "Please choose an event date and city.", true);
+            form.event_date.focus();
+            return;
+          }
+
+          var payload = {
+            name: name,
+            email: email,
+            phone: phone,
+            event_date: item.dateLabel + " — " + item.city,
+            enrollment_type: item.status,
+            message: message,
+            _subject: "Formulated Enrollment — " + item.city + " (" + item.shortDate + ")",
+            _template: "table",
+            _captcha: "false"
+          };
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending…";
+          }
+          showStatus(statusEl, "Sending your enrollment…", false);
+
+          fetch(ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify(payload)
+          }).then(function (response) {
+            return response.json().then(function (data) {
+              return { ok: response.ok, data: data };
+            }).catch(function () {
+              return { ok: response.ok, data: null };
+            });
+          }).then(function (result) {
+            var success = result.ok && (!result.data || result.data.success === true || result.data.success === "true");
+            if (!success) throw new Error("Request failed");
+            form.reset();
+            if (form === modalForm) updateModalHeader(item.id);
+            if (form.event_date && form.id === "modal-enroll-form") form.event_date.value = item.id;
+            showStatus(statusEl, "Thank you. Your enrollment note was sent. We will write with next steps.", false);
+          }).catch(function () {
+            showStatus(
+              statusEl,
+              "We could not send this automatically. " + mailtoFallback(payload) + " so your inquiry is not lost.",
+              true
+            );
+          }).then(function () {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = defaultLabel;
+            }
+          });
         });
-      });
+      }
+
+      bindForm(pageForm, document.getElementById("page-form-status"));
+      bindForm(modalForm, document.getElementById("modal-form-status"));
     })();
   </script>
 </body>
