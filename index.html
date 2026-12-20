@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Formulated Presents: Making Meaning</title>
-  <meta name="description" content="Making Meaning is a full-day live immersion hosted by Kyle Armour under Formulated. Touring city to city across 2027. Open enrollment for Chicago and San Juan.">
+  <meta name="description" content="Making Meaning is a full-day live immersion hosted by Kyle Armour under Formulated. Twelve dates touring city to city across 2027, launching January 16, 2027 in San Juan, PR. Open enrollment for San Juan and Chicago.">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://formulated.com/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -329,30 +329,37 @@
       color: var(--faint);
       padding-top: 0;
     }
-    .tour-table td:first-child { width: 38%; padding-right: 16px; }
+    .tour-table td:first-child { width: 24%; padding-right: 16px; }
     .tour-table td:nth-child(2) { width: 28%; padding-right: 16px; }
+    .tour-table td:nth-child(3) { width: 20%; padding-right: 16px; }
     .tour-city { font-weight: 500; }
-    .tour-table th:last-child,
-    .tour-action { text-align: right; }
-    .tour-action { white-space: nowrap; }
-    .tour-tag {
+    .tour-venue {
       display: block;
-      margin-top: 6px;
-      font-size: 11px;
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+    .tour-status {
+      font-size: 13px;
       font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      letter-spacing: 0.01em;
       color: var(--muted);
     }
-    .tour-tag.opening {
+    .tour-status.open {
       color: var(--ink);
       font-weight: 600;
     }
+    .tour-table th:last-child,
+    .tour-action { text-align: right; }
+    .tour-action { white-space: nowrap; }
     .enroll-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 40px;
+      min-width: 168px;
       padding: 0 16px;
       border: 1px solid var(--black);
       background: transparent;
@@ -367,7 +374,7 @@
     .enroll-open {
       background: var(--black);
       color: var(--paper);
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.02em;
       min-height: 44px;
       padding: 0 18px;
@@ -377,13 +384,10 @@
       border-color: var(--black);
       background: transparent;
       color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
     }
     .enroll-soon:hover {
       background: var(--black);
       color: var(--paper);
-      text-decoration: none;
     }
     .tour-note {
       margin-top: 20px;
@@ -596,7 +600,9 @@
       .section-head { grid-template-columns: 1fr 1fr; align-items: end; }
       .philosophy-grid { grid-template-columns: 1.1fr 0.9fr; gap: 72px; align-items: start; }
       .day-item { grid-template-columns: 72px 220px 1fr; gap: 24px; align-items: start; }
-      .tour-table td:first-child { width: 32%; }
+      .tour-table td:first-child { width: 22%; }
+      .tour-table td:nth-child(2) { width: 26%; }
+      .tour-table td:nth-child(3) { width: 18%; }
       .form { grid-template-columns: 1fr 1fr; }
       .form .field-span,
       .form .field-email { grid-column: 1 / -1; }
@@ -625,7 +631,10 @@
         padding: 2px 0;
       }
       .tour-table td:first-child,
-      .tour-table td:nth-child(2) { width: 100%; padding-right: 0; }
+      .tour-table td:nth-child(2),
+      .tour-table td:nth-child(3) { width: 100%; padding-right: 0; }
+      .tour-venue { margin-top: 2px; }
+      .tour-status { margin-top: 8px; }
       .tour-table th:last-child,
       .tour-action {
         text-align: left;
@@ -634,7 +643,7 @@
         margin-top: 12px;
         white-space: normal;
       }
-      .enroll-btn { width: 100%; }
+      .enroll-btn { width: 100%; min-width: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -694,8 +703,8 @@
             <span>Tools, clarity, and options for the life you want</span>
           </div>
           <div class="hero-stat">
-            <strong>Thirteen dates</strong>
-            <span>Opening dates, then a 2027 tour</span>
+            <strong>Twelve dates</strong>
+            <span>Launching January 16, 2027 in San Juan, PR</span>
           </div>
         </div>
       </div>
@@ -762,81 +771,89 @@
             <span class="eyebrow">2027 Tour</span>
             <h2>City to city</h2>
           </div>
-          <p>Each date is a full-day, in-person immersion. Chicago on January 2 and San Juan on January 16 are open for enrollment. The remaining 2027 dates are listed below with enrollment coming soon.</p>
+          <p>Each date is a full-day, in-person immersion. The 2027 tour launches January 16 in San Juan, PR. San Juan on January 16 and Chicago on February 6 are open for enrollment. The remaining 2027 dates are listed below with enrollment coming soon.</p>
         </div>
         <table class="tour-table">
           <thead>
             <tr>
               <th scope="col">Date</th>
               <th scope="col">City</th>
-              <th scope="col">Enrollment</th>
+              <th scope="col">Status</th>
+              <th scope="col">Action</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Sat, Jan 2, 2027<span class="tour-tag opening">Opening Date</span></td>
-              <td class="tour-city">Chicago, IL</td>
-              <td class="tour-action"><button class="enroll-btn enroll-open" type="button" data-enroll data-date-id="2027-01-02">Open Enrollment</button></td>
+              <td>Sat, Jan 16, 2027</td>
+              <td class="tour-city">San Juan, PR<span class="tour-venue">Venue — TBA</span></td>
+              <td class="tour-status open">Open Enrollment</td>
+              <td class="tour-action"><button class="enroll-btn enroll-open" type="button" data-enroll data-date-id="2027-01-16">Request Enrollment</button></td>
             </tr>
             <tr>
-              <td>Sat, Jan 16, 2027<span class="tour-tag opening">Opening Date</span></td>
-              <td class="tour-city">San Juan, PR</td>
-              <td class="tour-action"><button class="enroll-btn enroll-open" type="button" data-enroll data-date-id="2027-01-16">Open Enrollment</button></td>
+              <td>Sat, Feb 6, 2027</td>
+              <td class="tour-city">Chicago, IL<span class="tour-venue">Venue — TBA</span></td>
+              <td class="tour-status open">Open Enrollment</td>
+              <td class="tour-action"><button class="enroll-btn enroll-open" type="button" data-enroll data-date-id="2027-02-06">Request Enrollment</button></td>
             </tr>
             <tr>
-              <td>Sat, Feb 6, 2027<span class="tour-tag">2027 Tour Date</span></td>
-              <td class="tour-city">Chicago, IL</td>
-              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-02-06">Enrollment Soon</button></td>
+              <td>Sat, Mar 20, 2027</td>
+              <td class="tour-city">San Juan, PR<span class="tour-venue">Venue — TBA</span></td>
+              <td class="tour-status">Enrollment Soon</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-03-20">Join Waitlist</button></td>
             </tr>
             <tr>
-              <td>Sat, Mar 20, 2027<span class="tour-tag">2027 Tour Date</span></td>
-              <td class="tour-city">San Juan, PR</td>
-              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-03-20">Enrollment Soon</button></td>
+              <td>Sat, Apr 17, 2027</td>
+              <td class="tour-city">Miami, FL<span class="tour-venue">Venue — TBA</span></td>
+              <td class="tour-status">Enrollment Soon</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-04-17">Join Waitlist</button></td>
             </tr>
             <tr>
-              <td>Sat, Apr 17, 2027<span class="tour-tag">2027 Tour Date</span></td>
-              <td class="tour-city">Miami, FL</td>
-              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-04-17">Enrollment Soon</button></td>
+              <td>Sat, May 15, 2027</td>
+              <td class="tour-city">Austin, TX<span class="tour-venue">Venue — TBA</span></td>
+              <td class="tour-status">Enrollment Soon</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-05-15">Join Waitlist</button></td>
             </tr>
             <tr>
-              <td>Sat, May 15, 2027<span class="tour-tag">2027 Tour Date</span></td>
-              <td class="tour-city">Austin, TX</td>
-              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-05-15">Enrollment Soon</button></td>
+              <td>Sat, Jun 12, 2027</td>
+              <td class="tour-city">Los Angeles, CA<span class="tour-venue">Venue — TBA</span></td>
+              <td class="tour-status">Enrollment Soon</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-06-12">Join Waitlist</button></td>
             </tr>
             <tr>
-              <td>Sat, Jun 12, 2027<span class="tour-tag">2027 Tour Date</span></td>
-              <td class="tour-city">Los Angeles, CA</td>
-              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-06-12">Enrollment Soon</button></td>
+              <td>Sat, Jul 10, 2027</td>
+              <td class="tour-city">New York City, NY<span class="tour-venue">Venue — TBA</span></td>
+              <td class="tour-status">Enrollment Soon</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-07-10">Join Waitlist</button></td>
             </tr>
             <tr>
-              <td>Sat, Jul 10, 2027<span class="tour-tag">2027 Tour Date</span></td>
-              <td class="tour-city">New York City, NY</td>
-              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-07-10">Enrollment Soon</button></td>
+              <td>Sat, Aug 7, 2027</td>
+              <td class="tour-city">San Diego, CA<span class="tour-venue">Venue — TBA</span></td>
+              <td class="tour-status">Enrollment Soon</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-08-07">Join Waitlist</button></td>
             </tr>
             <tr>
-              <td>Sat, Aug 7, 2027<span class="tour-tag">2027 Tour Date</span></td>
-              <td class="tour-city">San Diego, CA</td>
-              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-08-07">Enrollment Soon</button></td>
+              <td>Sat, Sep 4, 2027</td>
+              <td class="tour-city">Chicago, IL<span class="tour-venue">Venue — TBA</span></td>
+              <td class="tour-status">Enrollment Soon</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-09-04">Join Waitlist</button></td>
             </tr>
             <tr>
-              <td>Sat, Sep 4, 2027<span class="tour-tag">2027 Tour Date</span></td>
-              <td class="tour-city">Chicago, IL</td>
-              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-09-04">Enrollment Soon</button></td>
+              <td>Sat, Oct 9, 2027</td>
+              <td class="tour-city">Nashville, TN<span class="tour-venue">Venue — TBA</span></td>
+              <td class="tour-status">Enrollment Soon</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-10-09">Join Waitlist</button></td>
             </tr>
             <tr>
-              <td>Sat, Oct 9, 2027<span class="tour-tag">2027 Tour Date</span></td>
-              <td class="tour-city">Nashville, TN</td>
-              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-10-09">Enrollment Soon</button></td>
+              <td>Sat, Nov 6, 2027</td>
+              <td class="tour-city">Phoenix, AZ<span class="tour-venue">Venue — TBA</span></td>
+              <td class="tour-status">Enrollment Soon</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-11-06">Join Waitlist</button></td>
             </tr>
             <tr>
-              <td>Sat, Nov 6, 2027<span class="tour-tag">2027 Tour Date</span></td>
-              <td class="tour-city">Phoenix, AZ</td>
-              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-11-06">Enrollment Soon</button></td>
-            </tr>
-            <tr>
-              <td>Sat, Dec 4, 2027<span class="tour-tag">2027 Tour Date</span></td>
-              <td class="tour-city">Denver, CO</td>
-              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-12-04">Enrollment Soon</button></td>
+              <td>Sat, Dec 4, 2027</td>
+              <td class="tour-city">Denver, CO<span class="tour-venue">Venue — TBA</span></td>
+              <td class="tour-status">Enrollment Soon</td>
+              <td class="tour-action"><button class="enroll-btn enroll-soon" type="button" data-enroll data-date-id="2027-12-04">Join Waitlist</button></td>
             </tr>
           </tbody>
         </table>
@@ -851,7 +868,7 @@
             <span class="eyebrow">Enrollment</span>
             <h2>Reserve your interest</h2>
           </div>
-          <p>Chicago on January 2 and San Juan on January 16 are open now. Choose any 2027 date and we will write with next steps.</p>
+          <p>San Juan on January 16 and Chicago on February 6 are open now. Choose any 2027 date and we will write with next steps.</p>
         </div>
 
         <form class="form" id="page-enroll-form" novalidate>
@@ -871,7 +888,6 @@
             <label for="page-event-date">Event Date &amp; City</label>
             <select id="page-event-date" name="event_date" required>
               <option value="">Select a date</option>
-              <option value="2027-01-02">Sat, Jan 2, 2027 — Chicago, IL</option>
               <option value="2027-01-16">Sat, Jan 16, 2027 — San Juan, PR</option>
               <option value="2027-02-06">Sat, Feb 6, 2027 — Chicago, IL</option>
               <option value="2027-03-20">Sat, Mar 20, 2027 — San Juan, PR</option>
@@ -901,9 +917,9 @@
   <div class="modal-backdrop" id="enroll-modal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
       <button class="modal-close" type="button" aria-label="Close enrollment form">&times;</button>
-      <span class="eyebrow" id="modal-kicker">Enrollment</span>
-      <h2 id="modal-title">Open Enrollment — Chicago, IL · Jan 2, 2027</h2>
-      <p class="modal-lead">Share your details and we will follow up about this date. You can change the event if you want a different city.</p>
+      <span class="eyebrow" id="modal-kicker">Open Enrollment</span>
+      <h2 id="modal-title">Open Enrollment — San Juan, PR · Jan 16, 2027</h2>
+      <p class="modal-lead" id="modal-lead">Share your details and we will follow up about this date. You can change the event if you want a different city.</p>
       <form class="form" id="modal-enroll-form" novalidate>
         <div class="field field-span">
           <label for="modal-name">Full Name</label>
@@ -920,7 +936,6 @@
         <div class="field field-span">
           <label for="modal-event-date">Event Date &amp; City</label>
           <select id="modal-event-date" name="event_date" required>
-            <option value="2027-01-02">Sat, Jan 2, 2027 — Chicago, IL</option>
             <option value="2027-01-16">Sat, Jan 16, 2027 — San Juan, PR</option>
             <option value="2027-02-06">Sat, Feb 6, 2027 — Chicago, IL</option>
             <option value="2027-03-20">Sat, Mar 20, 2027 — San Juan, PR</option>
@@ -960,9 +975,8 @@
     (function () {
       var ENDPOINT = "https://formsubmit.co/ajax/kylearmour@gmail.com";
       var TOUR_DATES = [
-        { id: "2027-01-02", dateLabel: "Sat, Jan 2, 2027", shortDate: "Jan 2, 2027", city: "Chicago, IL", status: "Open Enrollment" },
         { id: "2027-01-16", dateLabel: "Sat, Jan 16, 2027", shortDate: "Jan 16, 2027", city: "San Juan, PR", status: "Open Enrollment" },
-        { id: "2027-02-06", dateLabel: "Sat, Feb 6, 2027", shortDate: "Feb 6, 2027", city: "Chicago, IL", status: "Enrollment Soon" },
+        { id: "2027-02-06", dateLabel: "Sat, Feb 6, 2027", shortDate: "Feb 6, 2027", city: "Chicago, IL", status: "Open Enrollment" },
         { id: "2027-03-20", dateLabel: "Sat, Mar 20, 2027", shortDate: "Mar 20, 2027", city: "San Juan, PR", status: "Enrollment Soon" },
         { id: "2027-04-17", dateLabel: "Sat, Apr 17, 2027", shortDate: "Apr 17, 2027", city: "Miami, FL", status: "Enrollment Soon" },
         { id: "2027-05-15", dateLabel: "Sat, May 15, 2027", shortDate: "May 15, 2027", city: "Austin, TX", status: "Enrollment Soon" },
@@ -980,6 +994,8 @@
       var modalBackdrop = document.getElementById("enroll-modal");
       var modal = modalBackdrop ? modalBackdrop.querySelector(".modal") : null;
       var modalTitle = document.getElementById("modal-title");
+      var modalKicker = document.getElementById("modal-kicker");
+      var modalLead = document.getElementById("modal-lead");
       var modalForm = document.getElementById("modal-enroll-form");
       var pageForm = document.getElementById("page-enroll-form");
       var lastFocus = null;
@@ -1019,8 +1035,16 @@
 
       function updateModalHeader(dateId) {
         var item = findDate(dateId);
+        var isOpen = item.status === "Open Enrollment";
+        var heading = isOpen ? "Open Enrollment" : "Waitlist";
+        if (modalKicker) modalKicker.textContent = heading;
         if (modalTitle) {
-          modalTitle.textContent = item.status + " — " + item.city + " · " + item.shortDate;
+          modalTitle.textContent = heading + " — " + item.city + " · " + item.shortDate;
+        }
+        if (modalLead) {
+          modalLead.textContent = isOpen
+            ? "Share your details and we will follow up about this date. You can change the event if you want a different city."
+            : "Join the waitlist for this date. We will write when enrollment opens. You can change the event if you want a different city.";
         }
       }
 
@@ -1028,7 +1052,7 @@
         if (!modalBackdrop || !modal || !modalForm) return;
         lastFocus = trigger || document.activeElement;
         closeMobileNav();
-        var item = findDate(dateId || "2027-01-02");
+        var item = findDate(dateId || "2027-01-16");
         modalForm.reset();
         modalForm.event_date.value = item.id;
         updateModalHeader(item.id);
