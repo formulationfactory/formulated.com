@@ -490,27 +490,34 @@
     .modal-close:hover { background: var(--black); color: var(--paper); border-color: var(--black); }
     .modal h2 {
       font-size: clamp(22px, 4vw, 28px);
-      max-width: 18ch;
+      max-width: none;
       padding-right: 40px;
       margin: 10px 0 8px;
     }
     .modal-lead {
       color: var(--muted);
       font-size: 15px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
-    .modal .form { max-width: none; }
+    .modal .form { max-width: none; gap: 12px; }
+    .modal .field { gap: 6px; }
     .modal .field label { color: var(--muted); }
     .modal .field .optional { color: var(--faint); }
     .modal .field input,
     .modal .field select,
     .modal .field textarea {
-      background: var(--paper);
+      background-color: var(--paper);
       border-color: var(--line);
       color: var(--ink);
+      min-height: 46px;
     }
+    .modal .field textarea { min-height: 88px; }
     .modal .field select {
+      background-color: var(--paper);
       background-image: linear-gradient(45deg, transparent 50%, #111 50%), linear-gradient(135deg, #111 50%, transparent 50%);
+      background-position: calc(100% - 18px) 20px, calc(100% - 12px) 20px;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
     }
     .modal .field input::placeholder,
     .modal .field textarea::placeholder { color: #8a8a8a; }
@@ -658,6 +665,7 @@
       <a href="#philosophy">Philosophy</a>
       <a href="#day">The Day</a>
       <a href="#tour">2027 Tour</a>
+      <a href="#tour">Open Enrollment</a>
       <a href="#enroll">Enroll</a>
     </div>
   </header>
