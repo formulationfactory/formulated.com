@@ -1,2200 +1,812 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Formulated - Prescription Care, 100% Online</title>
-<meta name="description" content="Connect with US-licensed providers online for weight loss, sexual health, hair, and skin. FDA-approved and compounded treatment options with free, discreet shipping.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --cream: #f6f1e8;
-    --cream-deep: #efe7d8;
-    --white: #fffdf9;
-    --ink: #292524;
-    --ink-deep: #1f1c1b;
-    --ink-soft: #5f5a53;
-    --teal: #2f6f62;
-    --teal-deep: #235448;
-    --amber: #d9a441;
-    --tile-sage: #e3e9dd;
-    --tile-blush: #f3e2d9;
-    --tile-sky: #dfe8ea;
-    --tile-butter: #f3ead2;
-    --line: #e4dccd;
-    --radius: 16px;
-    --radius-lg: 24px;
-    --maxw: 1180px;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulated Presents: Making Meaning</title>
+  <meta name="description" content="Making Meaning is a full-day live immersion hosted by Kyle Armour under Formulated. Touring city to city across 2027. Join the waitlist.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="canonical" href="https://formulated.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-family='Inter,Arial,sans-serif' font-size='16'%3EF%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --ink: #111111;
+      --muted: #5a5a5a;
+      --faint: #8a8a8a;
+      --line: #e4e4e4;
+      --line-strong: #111111;
+      --paper: #ffffff;
+      --paper-soft: #f6f6f6;
+      --max: 1120px;
+      --gutter: 24px;
+      --nav-h: 64px;
+    }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  body {
-    font-family: 'Instrument Sans', -apple-system, sans-serif;
-    background: var(--white);
-    color: var(--ink);
-    font-size: 17px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
+    html { scroll-behavior: smooth; }
 
-  a { color: inherit; text-decoration: none; }
-  button { font-family: inherit; cursor: pointer; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.65;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
 
-  a:focus-visible, button:focus-visible, summary:focus-visible {
-    outline: 3px solid var(--teal);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
 
-  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-  .serif { font-family: 'Fraunces', Georgia, serif; }
+    :focus-visible {
+      outline: 2px solid var(--black);
+      outline-offset: 3px;
+    }
 
-  .eyebrow {
-    display: block;
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--teal);
-    margin-bottom: 16px;
-  }
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      background: var(--black);
+      color: var(--paper);
+      padding: 8px 12px;
+      z-index: 100;
+      text-decoration: none;
+    }
+    .skip:focus { top: 12px; }
 
-  .section-title {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: clamp(32px, 4.2vw, 48px);
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    line-height: 1.1;
-  }
-  .section-title em { font-style: italic; color: var(--teal); }
-  .section-sub { font-size: 18px; color: var(--ink-soft); max-width: 580px; margin-top: 16px; }
+    .wrap {
+      width: min(100% - (var(--gutter) * 2), var(--max));
+      margin-inline: auto;
+    }
 
-  .fineprint { font-size: 12px; line-height: 1.6; color: var(--ink-soft); opacity: 0.85; }
+    .eyebrow {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
 
-  .rx {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 600;
-    font-size: 0.85em;
-    color: var(--teal-deep);
-  }
+    h1, h2, h3 { font-weight: 500; letter-spacing: -0.035em; line-height: 1.08; }
 
-  /* ---------- Announcement ---------- */
-  .announce {
-    background: var(--amber);
-    color: var(--ink-deep);
-    text-align: center;
-    font-size: 13.5px;
-    font-weight: 600;
-    padding: 10px 20px;
-  }
-  .announce a {
-    font-weight: 700;
-    background: var(--ink-deep);
-    color: var(--white);
-    border-radius: 999px;
-    padding: 4px 14px;
-    margin-left: 10px;
-    font-size: 12.5px;
-    display: inline-block;
-  }
+    /* ---------- Nav ---------- */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
 
-  /* ---------- Nav ---------- */
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(255, 253, 249, 0.94);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-inner {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 0 24px;
-    height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-  }
-  .logo {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: 24px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .nav-links { display: flex; gap: 30px; list-style: none; align-items: center; }
-  .nav-links a, .mega-trigger {
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--ink-soft);
-    transition: color 0.18s ease;
-  }
-  .nav-links a:hover { color: var(--teal); }
-  .nav-right { display: flex; align-items: center; gap: 18px; }
-  .nav-login { font-size: 15px; font-weight: 500; color: var(--ink-soft); }
-  .nav-login:hover { color: var(--teal); }
+    .nav-inner {
+      min-height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: var(--ink);
-    color: var(--white);
-    border: 1.5px solid var(--ink);
-    border-radius: 999px;
-    padding: 14px 30px;
-    font-size: 15.5px;
-    font-weight: 600;
-    transition: background 0.18s ease, color 0.18s ease;
-  }
-  .btn:hover { background: transparent; color: var(--ink); }
-  .btn-sm { padding: 10px 22px; font-size: 14.5px; }
-  .btn-xs { padding: 8px 18px; font-size: 13.5px; }
-  .btn-ghost { background: transparent; color: var(--ink); border-color: rgba(41,37,36,0.25); }
-  .btn-ghost:hover { border-color: var(--ink); background: var(--ink); color: var(--white); }
-  .btn-teal { background: var(--teal); border-color: var(--teal); }
-  .btn-teal:hover { background: var(--teal-deep); border-color: var(--teal-deep); color: var(--white); }
-  .btn-light { background: var(--white); color: var(--ink); border-color: var(--white); }
-  .btn-light:hover { background: transparent; color: var(--white); }
+    .wordmark {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
 
-  /* ---------- Mega menu ---------- */
-  .has-mega { position: static; }
-  .mega-trigger {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: none;
-    border: none;
-    padding: 24px 0;
-  }
-  .mega-trigger:hover { color: var(--teal); }
-  .mega-trigger svg { transition: transform 0.2s ease; }
-  .has-mega.open .mega-trigger { color: var(--teal); }
-  .has-mega.open .mega-trigger svg { transform: rotate(180deg); }
-  .mega-panel {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 100%;
-    background: var(--white);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 30px 60px rgba(41, 37, 36, 0.10);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-8px);
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
-    pointer-events: none;
-  }
-  .has-mega.open .mega-panel,
-  .has-mega:focus-within .mega-panel { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
-  @media (hover: hover) {
-    .has-mega:hover .mega-panel { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
-    .has-mega:hover .mega-trigger { color: var(--teal); }
-    .has-mega:hover .mega-trigger svg { transform: rotate(180deg); }
-  }
-  .mega-inner {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 44px 24px 48px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr) 1.15fr;
-    gap: 40px;
-  }
-  .mega-col h4 {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    padding-bottom: 14px;
-    margin-bottom: 6px;
-    border-bottom: 1px solid var(--line);
-  }
-  .mega-col ul { list-style: none; }
-  .mega-col li { border-bottom: 1px solid var(--line); }
-  .mega-col li:last-child { border-bottom: none; }
-  .mega-col a {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 15px;
-    font-weight: 500;
-    padding: 13px 0;
-    transition: color 0.15s ease;
-  }
-  .mega-col a:hover { color: var(--teal); }
-  .mega-col a small { font-size: 12px; color: var(--ink-soft); font-weight: 500; display: block; }
-  .mega-col .see-all { color: var(--teal); font-weight: 600; }
-  .mega-feature {
-    background: var(--cream);
-    border-radius: var(--radius);
-    padding: 26px 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 18px;
-  }
-  .mega-feature h4 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: 21px;
-    font-weight: 600;
-    line-height: 1.25;
-  }
-  .mega-feature p { font-size: 14px; color: var(--ink-soft); }
-  .mega-feature .btn { align-self: flex-start; }
-  @media (max-width: 1020px) { .mega-panel { display: none; } }
+    .nav-links {
+      display: none;
+      list-style: none;
+      align-items: center;
+      gap: 28px;
+    }
 
-  .mega-inner-3 { grid-template-columns: 1.1fr 1fr 1.15fr; max-width: 980px; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
 
-  /* ---------- Hamburger + mobile menu ---------- */
-  .hamburger {
-    display: none;
-    background: none;
-    border: none;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.18s ease;
-  }
-  .hamburger:hover { background: var(--cream); }
-  .mobile-menu {
-    display: none;
-    background: var(--white);
-    border-top: 1px solid var(--line);
-    max-height: calc(100vh - 70px);
-    overflow-y: auto;
-  }
-  .mobile-menu.open { display: block; }
-  .mobile-menu details { border-bottom: 1px solid var(--line); }
-  .mobile-menu summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 17px 24px;
-    font-size: 16px;
-    font-weight: 600;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .mobile-menu summary::-webkit-details-marker { display: none; }
-  .mobile-menu summary::after {
-    content: '+';
-    font-size: 21px;
-    font-weight: 400;
-    color: var(--teal);
-    transition: transform 0.2s ease;
-  }
-  .mobile-menu details[open] summary::after { transform: rotate(45deg); }
-  .mobile-menu details ul { list-style: none; padding: 0 24px 14px; }
-  .mobile-menu details ul a {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 10px;
-    padding: 11px 0;
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--ink-soft);
-    border-bottom: 1px dashed var(--line);
-  }
-  .mobile-menu details ul li:last-child a { border-bottom: none; }
-  .mobile-link {
-    display: block;
-    padding: 17px 24px;
-    font-size: 16px;
-    font-weight: 600;
-    border-bottom: 1px solid var(--line);
-  }
-  .mobile-cta { padding: 18px 24px 22px; }
-  .mobile-cta .btn { width: 100%; }
-  @media (max-width: 1020px) {
-    .hamburger { display: flex; }
-    .nav-login { display: none; }
-  }
-  @media (min-width: 1021px) {
-    .mobile-menu { display: none !important; }
-  }
+    .nav-cta {
+      display: none;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--black);
+      padding: 8px 14px;
+    }
+    .nav-cta:hover { background: var(--black); color: var(--paper); }
 
-  /* ---------- Bento hero ---------- */
-  .hero { background: var(--cream); padding: 56px 0 72px; }
-  .hero-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 40px;
-    margin-bottom: 36px;
-    flex-wrap: wrap;
-  }
-  .hero-rating {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin-bottom: 18px;
-  }
-  .hero-rating .stars { color: var(--teal); letter-spacing: 2px; font-size: 14px; }
-  .hero h1 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: clamp(40px, 5.2vw, 62px);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.04;
-    max-width: 600px;
-  }
-  .hero h1 em { font-style: italic; color: var(--teal); }
-  .hero-checks { list-style: none; display: grid; gap: 12px; padding-top: 44px; }
-  .hero-checks li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 14.5px;
-    font-weight: 500;
-    color: var(--ink-soft);
-  }
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      background: transparent;
+    }
+    .menu-btn span,
+    .menu-btn span::before,
+    .menu-btn span::after {
+      display: block;
+      width: 16px;
+      height: 1px;
+      background: var(--black);
+      position: relative;
+    }
+    .menu-btn span::before,
+    .menu-btn span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+    .menu-btn span::before { top: -5px; }
+    .menu-btn span::after { top: 5px; }
+    .menu-btn[aria-expanded="true"] span { background: transparent; }
+    .menu-btn[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+    .menu-btn[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
 
-  .bento { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
-  .bento-row {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-  }
-  .bento-big {
-    border-radius: var(--radius-lg);
-    min-height: 320px;
-    padding: 32px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    position: relative;
-    overflow: hidden;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
-  }
-  .bento-big:hover { box-shadow: 0 20px 44px rgba(41,37,36,0.16); transform: translateY(-3px); }
-  .bento-wl { background: linear-gradient(135deg, #2f6f62, #1d4a40); color: var(--white); }
-  .bento-wl .bento-kicker { color: #b9d6ce; }
-  .bento-sx { background: linear-gradient(140deg, #f3ead2, #e8d8b4); }
-  .bento-kicker {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-  .bento-big h2 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: clamp(24px, 2.6vw, 32px);
-    font-weight: 500;
-    line-height: 1.15;
-    max-width: 360px;
-    margin-bottom: 8px;
-  }
-  .bento-stat {
-    font-size: 14px;
-    font-weight: 600;
-    opacity: 0.85;
-    margin-bottom: 18px;
-  }
-  .bento-big .btn { align-self: flex-start; }
-  .bento-art {
-    position: absolute;
-    top: -30px;
-    right: -30px;
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    opacity: 0.5;
-    pointer-events: none;
-  }
-  .bento-wl .bento-art { background: radial-gradient(circle at 30% 30%, rgba(255,253,249,0.35), transparent 65%); }
-  .bento-sx .bento-art { background: radial-gradient(circle at 30% 30%, rgba(217,164,65,0.5), transparent 65%); }
-  .bento-pen {
-    position: absolute;
-    top: 28px;
-    right: 36px;
-    width: 16px;
-    height: 120px;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #fffdf9, #d8d2c4);
-    box-shadow: 0 10px 22px rgba(0,0,0,0.22);
-    transform: rotate(18deg);
-  }
-  .bento-pen::after {
-    content: '';
-    position: absolute;
-    top: 12px;
-    left: 3px;
-    right: 3px;
-    height: 26px;
-    border-radius: 999px;
-    background: #2f6f62;
-    opacity: 0.85;
-  }
-  .bento-tab {
-    position: absolute;
-    top: 44px;
-    right: 88px;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: linear-gradient(145deg, #fdf8ee, #e6d3a8);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.14);
-  }
+    .mobile-panel {
+      display: none;
+      border-top: 1px solid var(--line);
+      padding: 8px 0 20px;
+    }
+    .mobile-panel.open { display: block; }
+    .mobile-panel a {
+      display: block;
+      text-decoration: none;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+    }
 
-  .bento-small {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 20px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
-  }
-  .bento-small:hover { box-shadow: 0 14px 30px rgba(41,37,36,0.10); transform: translateY(-2px); }
-  .bento-small-label { display: flex; align-items: center; gap: 12px; }
-  .bento-dot {
-    width: 40px; height: 40px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  .bento-small h3 { font-size: 16px; font-weight: 600; }
-  .bento-small small { display: block; font-size: 12.5px; color: var(--ink-soft); font-weight: 500; }
-  .bento-arrow {
-    width: 34px; height: 34px; border-radius: 50%;
-    background: var(--cream);
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    transition: background 0.18s ease;
-  }
-  .bento-small:hover .bento-arrow { background: var(--teal); }
-  .bento-small:hover .bento-arrow svg { stroke: var(--white); }
-  .hero-fineprint { margin-top: 22px; max-width: 760px; }
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 72px 0 80px;
+      border-bottom: 1px solid var(--line);
+    }
 
-  /* ---------- Dark breakthrough band ---------- */
-  .breakthrough {
-    background: radial-gradient(120% 140% at 50% 0%, #3a332e 0%, #241f1c 55%, #1a1614 100%);
-    color: var(--white);
-    text-align: center;
-    padding: 130px 24px 100px;
-    position: relative;
-    overflow: hidden;
-  }
-  .breakthrough::before {
-    content: '';
-    position: absolute;
-    bottom: -160px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 640px;
-    height: 640px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(217,164,65,0.28), transparent 65%);
-    pointer-events: none;
-  }
-  .breakthrough h2 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: clamp(38px, 5vw, 60px);
-    font-weight: 500;
-    line-height: 1.08;
-    letter-spacing: -0.015em;
-    position: relative;
-  }
-  .breakthrough h2 em { font-style: italic; color: var(--amber); }
-  .breakthrough > p {
-    font-size: 19px;
-    color: rgba(255,253,249,0.7);
-    margin: 20px auto 36px;
-    max-width: 560px;
-    position: relative;
-  }
-  .breakthrough .btn { position: relative; }
-  .breakthrough .fineprint {
-    color: rgba(255,253,249,0.45);
-    max-width: 720px;
-    margin: 56px auto 0;
-    position: relative;
-    text-align: left;
-  }
+    .hero-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: baseline;
+      margin-bottom: 28px;
+    }
 
-  /* ---------- Tabbed treatments carousel ---------- */
-  .shop { padding: 100px 0 90px; }
-  .shop-head { text-align: center; max-width: 720px; margin: 0 auto 34px; }
-  .tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 40px; }
-  .tab {
-    background: var(--cream);
-    border: 1.5px solid transparent;
-    border-radius: 999px;
-    padding: 9px 22px;
-    font-size: 14.5px;
-    font-weight: 600;
-    color: var(--ink-soft);
-    transition: all 0.18s ease;
-  }
-  .tab:hover { color: var(--teal-deep); }
-  .tab.active { background: var(--ink); color: var(--white); }
-  .shop-row {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(250px, 1fr);
-    gap: 16px;
-    overflow-x: auto;
-    padding: 6px 4px 22px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: var(--line) transparent;
-  }
-  .product-card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    scroll-snap-align: start;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
-  }
-  .product-card:hover { box-shadow: 0 18px 40px rgba(41,37,36,0.10); transform: translateY(-3px); }
-  .product-card.hide { display: none; }
-  .product-img {
-    aspect-ratio: 1 / 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  .spec-chips {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    align-items: flex-start;
-  }
-  .spec-chip {
-    background: rgba(255,253,249,0.88);
-    backdrop-filter: blur(4px);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink);
-    padding: 4px 9px;
-    border-radius: 5px;
-  }
-  .best-chip {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    background: var(--amber);
-    color: var(--ink-deep);
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 5px 11px;
-    border-radius: 999px;
-  }
-  .med-pill {
-    width: 76px;
-    height: 76px;
-    border-radius: 50%;
-    background: linear-gradient(145deg, #fdfaf2, #e3dccb);
-    box-shadow: 0 16px 30px rgba(41,37,36,0.18), inset 0 -4px 8px rgba(41,37,36,0.06);
-    position: relative;
-  }
-  .med-pill::after {
-    content: '';
-    position: absolute;
-    left: 12%;
-    right: 12%;
-    top: 50%;
-    height: 2px;
-    background: rgba(41,37,36,0.18);
-    border-radius: 2px;
-  }
-  .med-oval {
-    width: 110px;
-    height: 52px;
-    border-radius: 999px;
-    background: linear-gradient(100deg, #2f6f62 50%, #fdfaf2 50%);
-    box-shadow: 0 16px 30px rgba(41,37,36,0.18);
-  }
-  .med-pen {
-    width: 22px;
-    height: 150px;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #fffdf9, #d8d2c4);
-    box-shadow: 0 16px 30px rgba(41,37,36,0.2);
-    position: relative;
-    transform: rotate(10deg);
-  }
-  .med-pen::before {
-    content: '';
-    position: absolute;
-    top: 14px;
-    left: 4px;
-    right: 4px;
-    height: 32px;
-    border-radius: 999px;
-    background: var(--teal);
-    opacity: 0.85;
-  }
-  .med-pen::after {
-    content: '';
-    position: absolute;
-    bottom: 18px;
-    left: 6px;
-    right: 6px;
-    height: 22px;
-    border-radius: 6px;
-    background: rgba(41,37,36,0.12);
-  }
-  .med-spray {
-    width: 56px;
-    height: 130px;
-    border-radius: 12px 12px 14px 14px;
-    background: linear-gradient(165deg, #fffdf9, #e6dfd0);
-    box-shadow: 0 16px 30px rgba(41,37,36,0.18);
-    position: relative;
-  }
-  .med-spray::before {
-    content: '';
-    position: absolute;
-    top: -22px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 30px;
-    height: 24px;
-    border-radius: 6px 6px 3px 3px;
-    background: var(--ink);
-  }
-  .med-box {
-    width: 110px;
-    height: 76px;
-    border-radius: 10px;
-    background: linear-gradient(150deg, #fffdf9, #e9e2d2);
-    box-shadow: 0 16px 30px rgba(41,37,36,0.16);
-    position: relative;
-  }
-  .med-box::before {
-    content: '';
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    right: 38px;
-    height: 8px;
-    border-radius: 4px;
-    background: var(--teal);
-    opacity: 0.7;
-  }
-  .med-box::after {
-    content: '';
-    position: absolute;
-    top: 30px;
-    left: 14px;
-    right: 24px;
-    height: 5px;
-    border-radius: 3px;
-    background: rgba(41,37,36,0.18);
-  }
-  .product-body { padding: 18px 18px 20px; display: flex; flex-direction: column; flex: 1; }
-  .stock {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--teal-deep);
-    background: var(--tile-sage);
-    border-radius: 999px;
-    padding: 4px 11px;
-    margin-bottom: 10px;
-    align-self: flex-start;
-  }
-  .stock::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
-  .product-body h3 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: 19.5px;
-    font-weight: 600;
-    display: flex;
-    align-items: baseline;
-    gap: 7px;
-  }
-  .product-key { font-size: 13px; color: var(--ink-soft); margin: 2px 0 12px; }
-  .product-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 13px;
-    margin-top: auto;
-  }
-  .product-price { font-size: 14.5px; font-weight: 700; }
-  .product-price small { font-weight: 500; color: var(--ink-soft); font-size: 12.5px; }
-  .product-btns { display: flex; gap: 8px; }
-  .product-btns .btn { flex: 1; }
-  .product-info-link {
-    font-size: 12px;
-    color: var(--ink-soft);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    margin-top: 12px;
-  }
-  .shop-foot { text-align: center; margin-top: 8px; }
-  .shop-disclaimer { max-width: 860px; margin: 26px auto 0; }
+    .hero h1 {
+      font-size: clamp(48px, 12vw, 108px);
+      max-width: 11ch;
+      margin-bottom: 28px;
+    }
 
-  /* ---------- Colored panels ---------- */
-  .panels { padding: 20px 0 100px; display: grid; gap: 24px; }
-  .panel {
-    border-radius: var(--radius-lg);
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    overflow: hidden;
-    min-height: 440px;
-  }
-  .panel-copy { padding: 56px 52px; display: flex; flex-direction: column; justify-content: center; }
-  .panel-kicker {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-    opacity: 0.85;
-  }
-  .panel h3 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: clamp(28px, 3.2vw, 40px);
-    font-weight: 500;
-    line-height: 1.1;
-    margin-bottom: 24px;
-  }
-  .panel-checks { list-style: none; display: grid; gap: 13px; margin-bottom: 30px; }
-  .panel-checks li { display: flex; gap: 11px; font-size: 15.5px; font-weight: 500; align-items: flex-start; }
-  .panel-checks svg { flex-shrink: 0; margin-top: 4px; }
-  .panel .btn { align-self: flex-start; }
-  .panel-fineprint { margin-top: 22px; opacity: 0.7; font-size: 11.5px; line-height: 1.6; max-width: 440px; }
-  .panel-visual { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; gap: 26px; }
-  .panel-watermark {
-    font-family: 'Fraunces', Georgia, serif;
-    font-style: italic;
-    font-size: clamp(26px, 2.8vw, 36px);
-    font-weight: 500;
-    position: absolute;
-    bottom: 36px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    opacity: 0.85;
-  }
-  .panel-wl { background: linear-gradient(135deg, #1f5a4e, #143c34); color: var(--white); }
-  .panel-wl .panel-visual { background: radial-gradient(110% 110% at 70% 30%, #6fa295 0%, #3f7c6e 60%, #2b5a4f 100%); }
-  .panel-sx { background: linear-gradient(135deg, #b8862f, #8f6620); color: var(--white); }
-  .panel-sx .panel-visual { background: radial-gradient(110% 110% at 70% 30%, #e9c878 0%, #c79640 60%, #a87b2c 100%); }
+    .hero-thesis {
+      font-size: clamp(18px, 2.4vw, 22px);
+      line-height: 1.5;
+      max-width: 38rem;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
 
-  /* ---------- 100% tiles ---------- */
-  .convenient { background: var(--cream); padding: 100px 0; }
-  .conv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 46px; }
-  .conv-tile {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 28px 24px;
-    min-height: 190px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 18px;
-  }
-  .conv-tile h3 { font-size: 16.5px; font-weight: 600; line-height: 1.4; }
-  .conv-icon {
-    width: 44px; height: 44px; border-radius: 50%;
-    background: var(--tile-sage);
-    display: flex; align-items: center; justify-content: center;
-  }
+    .hero-meta {
+      color: var(--muted);
+      max-width: 38rem;
+      margin-bottom: 36px;
+    }
 
-  /* ---------- Patients band ---------- */
-  .members { padding: 110px 0; }
-  .members-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center; }
-  .member-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .member-tile {
-    border-radius: var(--radius);
-    aspect-ratio: 3 / 3.6;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-  }
-  .member-name {
-    font-size: 12px;
-    font-weight: 700;
-    background: rgba(255,253,249,0.85);
-    border-radius: 999px;
-    padding: 4px 11px;
-    align-self: flex-start;
-  }
-  .member-name small { font-weight: 500; color: var(--ink-soft); }
-  .m1 { background: linear-gradient(160deg, #e9d9c4, #d3b78f); }
-  .m2 { background: linear-gradient(160deg, #cfdcd4, #a3bcab); }
-  .m3 { background: linear-gradient(160deg, #e3d3cd, #c2a094); }
-  .m4 { background: linear-gradient(160deg, #d6dee2, #a8bcc4); }
-  .m5 { background: linear-gradient(160deg, #e9e2cb, #cdbd92); }
-  .m6 { background: linear-gradient(160deg, #d9cfdc, #ad9cb4); }
-  .members-stats .approve {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--teal-deep);
-    margin-bottom: 14px;
-  }
-  .members-stats .big-num {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: clamp(48px, 6vw, 72px);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1;
-  }
-  .members-stats .big-label { font-size: 18px; color: var(--ink-soft); margin-top: 6px; }
-  .member-quote { border-left: 3px solid var(--teal); padding-left: 20px; margin-top: 38px; }
-  .member-quote blockquote {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: 21px;
-    line-height: 1.5;
-    font-style: italic;
-  }
-  .member-quote cite { display: block; font-style: normal; font-size: 14px; font-weight: 600; margin-top: 12px; }
-  .member-quote cite small { font-weight: 500; color: var(--ink-soft); }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-  /* ---------- Experts ---------- */
-  .experts { background: var(--cream); padding: 110px 0; }
-  .experts-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: start; }
-  .experts-creds { list-style: none; display: grid; gap: 20px; margin-top: 34px; }
-  .experts-creds li { display: flex; gap: 14px; }
-  .experts-creds svg { flex-shrink: 0; margin-top: 3px; }
-  .experts-creds h4 { font-size: 16px; font-weight: 600; }
-  .experts-creds p { font-size: 14px; color: var(--ink-soft); }
-  .expert-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .expert-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  .expert-photo { aspect-ratio: 4 / 3.4; display: flex; align-items: flex-end; justify-content: center; }
-  .e1 { background: linear-gradient(160deg, #dde6df, #b3c6b9); }
-  .e2 { background: linear-gradient(160deg, #e8ddd0, #cbb494); }
-  .silhouette {
-    width: 96px;
-    height: 96px;
-    background: rgba(255,253,249,0.65);
-    border-radius: 50% 50% 0 0;
-    position: relative;
-  }
-  .silhouette::before {
-    content: '';
-    position: absolute;
-    top: -42px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: rgba(255,253,249,0.65);
-  }
-  .expert-body { padding: 20px 22px 24px; }
-  .expert-body h3 { font-size: 17px; font-weight: 700; }
-  .expert-role { font-size: 13px; font-weight: 600; color: var(--teal-deep); margin: 2px 0 12px; }
-  .expert-creds { list-style: none; display: grid; gap: 7px; }
-  .expert-creds li { font-size: 13px; color: var(--ink-soft); display: flex; gap: 8px; align-items: center; }
-  .expert-creds svg { flex-shrink: 0; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      text-decoration: none;
+      border: 1px solid var(--black);
+      background: var(--black);
+      color: var(--paper);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .btn:hover { background: #2a2a2a; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--black);
+    }
+    .btn-ghost:hover { background: var(--black); color: var(--paper); }
 
-  /* ---------- Numbered steps ---------- */
-  .how { padding: 110px 0; }
-  .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
-  .how-card { background: var(--cream); border-radius: var(--radius-lg); padding: 36px 30px; }
-  .how-num {
-    width: 40px; height: 40px;
-    border-radius: 50%;
-    background: var(--teal);
-    color: var(--white);
-    font-size: 14px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 22px;
-  }
-  .how-card h3 { font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 600; margin-bottom: 10px; }
-  .how-card p { font-size: 15.5px; color: var(--ink-soft); }
+    .hero-rule {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 18px;
+    }
+    .hero-stat strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .hero-stat span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
 
-  /* ---------- Online visit ---------- */
-  .quiz-section { background: var(--teal-deep); color: var(--white); padding: 110px 0; }
-  .quiz-section .eyebrow { color: #9fc6bb; }
-  .quiz-section .section-sub { color: rgba(255,253,249,0.7); }
-  .quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
-  .quiz-points { list-style: none; display: grid; gap: 16px; margin-top: 32px; }
-  .quiz-points li { display: flex; gap: 12px; font-size: 16px; font-weight: 500; align-items: flex-start; }
-  .quiz-points svg { flex-shrink: 0; margin-top: 4px; }
-  .quiz-card {
-    background: var(--white);
-    color: var(--ink);
-    border-radius: var(--radius-lg);
-    padding: 38px 36px;
-    box-shadow: 0 28px 70px rgba(0,0,0,0.3);
-  }
-  .quiz-card h3 { font-family: 'Fraunces', Georgia, serif; font-size: 26px; font-weight: 600; margin-bottom: 8px; }
-  .quiz-card > p { font-size: 15px; color: var(--ink-soft); margin-bottom: 24px; }
-  .quiz-q { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 12px; }
-  .quiz-q-label { font-size: 14.5px; font-weight: 600; margin-bottom: 12px; }
-  .quiz-opts { display: flex; gap: 8px; flex-wrap: wrap; }
-  .quiz-opt {
-    font-size: 13.5px;
-    font-weight: 500;
-    border: 1.5px solid var(--line);
-    border-radius: 999px;
-    padding: 7px 16px;
-    background: var(--white);
-    color: var(--ink-soft);
-    transition: all 0.15s ease;
-  }
-  .quiz-opt:hover { border-color: var(--teal); color: var(--teal-deep); }
-  .quiz-opt.sel { background: var(--teal); border-color: var(--teal); color: var(--white); }
-  .quiz-card .btn { width: 100%; margin-top: 10px; }
-  .quiz-card .fineprint { margin-top: 14px; text-align: center; }
+    /* ---------- Sections ---------- */
+    section { padding: 80px 0; }
+    .section-head {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head h2 {
+      font-size: clamp(32px, 6vw, 52px);
+      max-width: 16ch;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 40rem;
+    }
 
-  /* ---------- Guide ---------- */
-  .guide { padding: 100px 0; }
-  .guide-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 44px; }
-  .guide-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .guide-card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
-  }
-  .guide-card:hover { box-shadow: 0 16px 36px rgba(41,37,36,0.10); transform: translateY(-3px); }
-  .guide-img { aspect-ratio: 16 / 10; }
-  .gi1 { background: linear-gradient(150deg, #f0e6cf, #ddc591); }
-  .gi2 { background: linear-gradient(150deg, #dfe8ea, #aac3ca); }
-  .gi3 { background: linear-gradient(150deg, #e3e9dd, #b6c8ab); }
-  .gi4 { background: linear-gradient(150deg, #f3e2d9, #d8b3a2); }
-  .guide-body { padding: 18px 20px 22px; display: flex; flex-direction: column; flex: 1; gap: 12px; }
-  .guide-body h3 { font-size: 16.5px; font-weight: 600; line-height: 1.45; flex: 1; }
-  .guide-read {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink-soft);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .guide-card:hover .guide-read { color: var(--teal-deep); }
+    .philosophy-grid {
+      display: grid;
+      gap: 32px;
+    }
+    .philosophy-grid p + p { margin-top: 18px; }
+    .pull {
+      border-top: 1px solid var(--line-strong);
+      padding-top: 20px;
+      font-size: clamp(22px, 3.4vw, 30px);
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+      font-weight: 500;
+    }
 
-  /* ---------- FAQ ---------- */
-  .faq { background: var(--cream); padding: 100px 0; }
-  .faq-list { max-width: 760px; margin: 46px auto 0; }
-  .faq-item { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
-  .faq-item summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 22px 26px;
-    font-size: 17px;
-    font-weight: 600;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-  }
-  .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary:hover { color: var(--teal-deep); }
-  .faq-item summary::after {
-    content: '+';
-    font-size: 24px;
-    font-weight: 400;
-    color: var(--teal);
-    transition: transform 0.2s ease;
-    flex-shrink: 0;
-  }
-  .faq-item[open] summary::after { transform: rotate(45deg); }
-  .faq-item p { padding: 0 26px 24px; font-size: 15.5px; color: var(--ink-soft); max-width: 660px; }
+    .day-list {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+    .day-item {
+      display: grid;
+      gap: 10px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .day-num {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--faint);
+    }
+    .day-item h3 {
+      font-size: 24px;
+    }
+    .day-item p { color: var(--muted); max-width: 40rem; }
 
-  /* ---------- Final CTA ---------- */
-  .final {
-    background: var(--teal-deep);
-    color: var(--white);
-    padding: 120px 0;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .final::before {
-    content: '';
-    position: absolute;
-    top: -200px;
-    right: -160px;
-    width: 520px;
-    height: 520px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(159,198,187,0.25), transparent 65%);
-  }
-  .final h2 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: clamp(38px, 5vw, 60px);
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    line-height: 1.08;
-    max-width: 760px;
-    margin: 0 auto;
-    position: relative;
-  }
-  .final h2 em { font-style: italic; }
-  .final p { font-size: 18px; color: rgba(255,253,249,0.7); margin: 22px auto 38px; max-width: 560px; position: relative; }
-  .final-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
-  .final .btn-ghost { color: var(--white); border-color: rgba(255,255,255,0.35); }
-  .final .btn-ghost:hover { background: var(--white); border-color: var(--white); color: var(--teal-deep); }
+    /* ---------- Tour ---------- */
+    .tour-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .tour-table th,
+    .tour-table td {
+      text-align: left;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: baseline;
+      font-weight: 400;
+    }
+    .tour-table th {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--faint);
+      padding-top: 0;
+    }
+    .tour-table td:first-child { width: 46%; padding-right: 16px; }
+    .tour-city { font-weight: 500; }
+    .tour-tag {
+      display: block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .tour-tag.opening {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .tour-note {
+      margin-top: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
 
-  /* ---------- Footer ---------- */
-  footer {
-    background: var(--ink-deep);
-    color: rgba(246,241,232,0.6);
-    padding: 80px 0 0;
-    font-size: 14px;
-    overflow: hidden;
-  }
-  .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 44px; margin-bottom: 54px; }
-  .footer-brand .logo { color: var(--cream); }
-  .footer-brand p { margin-top: 14px; max-width: 280px; }
-  .footer-col h4 {
-    color: var(--cream);
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-  }
-  .footer-col ul { list-style: none; display: grid; gap: 11px; }
-  .footer-col a:hover { color: #9fc6bb; }
-  .footer-legal {
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding-top: 30px;
-    font-size: 12px;
-    line-height: 1.7;
-    color: rgba(246,241,232,0.4);
-  }
-  .footer-legal p + p { margin-top: 10px; }
-  .footer-watermark {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 600;
-    font-size: clamp(90px, 17vw, 240px);
-    letter-spacing: -0.03em;
-    line-height: 0.78;
-    color: rgba(246,241,232,0.06);
-    text-align: center;
-    margin-top: 46px;
-    user-select: none;
-    pointer-events: none;
-    white-space: nowrap;
-  }
+    /* ---------- Waitlist ---------- */
+    .waitlist {
+      background: var(--black);
+      color: var(--paper);
+    }
+    .waitlist .eyebrow { color: #bdbdbd; }
+    .waitlist .section-head { border-bottom-color: #2a2a2a; }
+    .waitlist .section-head p { color: #c8c8c8; }
+    .waitlist :focus-visible { outline-color: #ffffff; }
 
-  /* ---------- Reveal ---------- */
-  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .bento-big, .bento-small, .product-card, .guide-card { transition: none; }
-  }
+    .form {
+      display: grid;
+      gap: 16px;
+      max-width: 560px;
+    }
+    .field { display: grid; gap: 8px; }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #c8c8c8;
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 50px;
+      padding: 0 14px;
+      background: transparent;
+      border: 1px solid #3a3a3a;
+      color: var(--paper);
+      border-radius: 0;
+      appearance: none;
+    }
+    .field select {
+      background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%);
+      background-position: calc(100% - 18px) 22px, calc(100% - 12px) 22px;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+    }
+    .field input::placeholder { color: #8a8a8a; }
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: #ffffff;
+    }
+    .form .btn {
+      background: var(--paper);
+      color: var(--black);
+      border-color: var(--paper);
+      width: 100%;
+    }
+    .form .btn:hover { background: #eaeaea; }
+    .form-note {
+      font-size: 13px;
+      color: #b0b0b0;
+      line-height: 1.5;
+    }
+    .form-status {
+      display: none;
+      border: 1px solid #3a3a3a;
+      padding: 16px;
+      font-size: 15px;
+    }
+    .form-status.show { display: block; }
+    .form-status.error {
+      border-color: #ffffff;
+      background: #171717;
+    }
 
-  /* ---------- Responsive ---------- */
-  @media (max-width: 1020px) {
-    .bento { grid-template-columns: 1fr; }
-    .bento-row { grid-template-columns: repeat(2, 1fr); }
-    .panel { grid-template-columns: 1fr; }
-    .panel-visual { min-height: 260px; }
-    .conv-grid, .guide-grid { grid-template-columns: repeat(2, 1fr); }
-    .members-grid, .experts-grid, .quiz-grid { grid-template-columns: 1fr; gap: 48px; }
-    .how-grid { grid-template-columns: 1fr; }
-    .footer-grid { grid-template-columns: 1fr 1fr; }
-    .nav-links { display: none; }
-    .hero-checks { padding-top: 0; }
-  }
-  @media (max-width: 580px) {
-    .bento-row, .conv-grid, .guide-grid, .expert-cards { grid-template-columns: 1fr; }
-    .member-tiles { grid-template-columns: repeat(2, 1fr); }
-    .panel-copy { padding: 38px 28px; }
-    .footer-grid { grid-template-columns: 1fr; }
-  }
-</style>
+    /* ---------- Footer ---------- */
+    footer {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--line);
+    }
+    .footer-inner {
+      display: grid;
+      gap: 12px;
+    }
+    .footer-brand {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    footer p, footer a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--ink); }
+
+    @media (min-width: 760px) {
+      :root { --gutter: 40px; }
+      .menu-btn, .mobile-panel { display: none !important; }
+      .nav-links, .nav-cta { display: flex; }
+      .hero { padding: 108px 0 96px; }
+      .hero-rule { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+      section { padding: 112px 0; }
+      .section-head { grid-template-columns: 1fr 1fr; align-items: end; }
+      .philosophy-grid { grid-template-columns: 1.1fr 0.9fr; gap: 72px; align-items: start; }
+      .day-item { grid-template-columns: 72px 220px 1fr; gap: 24px; align-items: start; }
+      .tour-table td:first-child { width: 34%; }
+      .form { grid-template-columns: 1fr 1fr; }
+      .form .field-email { grid-column: 1 / -1; }
+      .form .btn, .form-note, .form-status { grid-column: 1 / -1; }
+      .form .btn { width: auto; justify-self: start; min-width: 200px; }
+      .footer-inner { grid-template-columns: 1fr auto; align-items: end; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-<div class="announce" role="region" aria-label="Announcement">
-  FDA-approved GLP-1s at our lowest prices ever. See if you qualify.
-  <a href="#visit">Check Eligibility &rarr;</a>
-</div>
-
-<nav class="nav" aria-label="Main navigation">
-  <div class="nav-inner">
-    <a class="logo" href="#top" aria-label="Formulated home">formulated</a>
-    <ul class="nav-links">
-      <li class="has-mega">
-        <button class="mega-trigger" type="button" aria-expanded="false" aria-controls="mega-sexual">
-          Sexual Health
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="mega-panel" id="mega-sexual">
-          <div class="mega-inner mega-inner-3">
-            <div class="mega-col">
-              <h4>Treatments</h4>
-              <ul>
-                <li><a href="#">Rapid Melts <span class="rx">&#8478;</span></a></li>
-                <li><a href="#">Daily Gummies <span class="rx">&#8478;</span></a></li>
-                <li><a href="#">Viagra&reg; <span class="rx">&#8478;</span></a></li>
-                <li><a href="#">Sildenafil <small>Generic of Viagra&reg;</small> <span class="rx">&#8478;</span></a></li>
-                <li><a href="#">Tadalafil <small>Generic of Cialis&reg;</small> <span class="rx">&#8478;</span></a></li>
-                <li><a class="see-all" href="#">See All Sexual Health &rarr;</a></li>
-              </ul>
-            </div>
-            <div class="mega-col">
-              <h4>Learn</h4>
-              <ul>
-                <li><a href="#">Sildenafil vs. tadalafil</a></li>
-                <li><a href="#">How Rapid Melts work</a></li>
-                <li><a href="#">Daily vs. as-needed options</a></li>
-                <li><a href="#">Delay Wipes <small>Over-the-counter</small></a></li>
-              </ul>
-            </div>
-            <div class="mega-feature">
-              <div>
-                <h4>Better sex, on your schedule</h4>
-                <p>Start a free online visit and a US-licensed provider will find your match.</p>
-              </div>
-              <a class="btn btn-sm btn-teal" href="#">Start Free Visit</a>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="has-mega">
-        <button class="mega-trigger" type="button" aria-expanded="false" aria-controls="mega-weight">
-          Weight Loss
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="mega-panel" id="mega-weight">
-          <div class="mega-inner mega-inner-3">
-            <div class="mega-col">
-              <h4>Treatments</h4>
-              <ul>
-                <li><a href="#">Ozempic&reg; <small>semaglutide</small> <span class="rx">&#8478;</span></a></li>
-                <li><a href="#">Wegovy&reg; <small>semaglutide</small> <span class="rx">&#8478;</span></a></li>
-                <li><a href="#">Zepbound&reg; <small>tirzepatide</small> <span class="rx">&#8478;</span></a></li>
-                <li><a href="#">Foundayo&trade; <small>orforglipron</small> <span class="rx">&#8478;</span></a></li>
-                <li><a href="#">Compounded Semaglutide <span class="rx">&#8478;</span></a></li>
-                <li><a class="see-all" href="#">See All Weight Loss &rarr;</a></li>
-              </ul>
-            </div>
-            <div class="mega-col">
-              <h4>Learn</h4>
-              <ul>
-                <li><a href="#">How the program works</a></li>
-                <li><a href="#">Guide to oral GLP-1s</a></li>
-                <li><a href="#">Pricing &amp; insurance</a></li>
-                <li><a href="#">GLP-1 safety information</a></li>
-              </ul>
-            </div>
-            <div class="mega-feature">
-              <div>
-                <h4>See if you qualify for GLP-1s</h4>
-                <p>Check your eligibility in minutes, with or without insurance.</p>
-              </div>
-              <a class="btn btn-sm btn-teal" href="#">Check Eligibility</a>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="has-mega">
-        <button class="mega-trigger" type="button" aria-expanded="false" aria-controls="mega-hair">
-          Hair &amp; Skin
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="mega-panel" id="mega-hair">
-          <div class="mega-inner mega-inner-3">
-            <div class="mega-col">
-              <h4>Treatments</h4>
-              <ul>
-                <li><a href="#">3-in-1 Topical Spray <span class="rx">&#8478;</span></a></li>
-                <li><a href="#">Finasteride <small>Generic of Propecia&reg;</small> <span class="rx">&#8478;</span></a></li>
-                <li><a href="#">Oral Minoxidil <span class="rx">&#8478;</span></a></li>
-                <li><a href="#">Valacyclovir <small>Generic of Valtrex&reg;</small> <span class="rx">&#8478;</span></a></li>
-                <li><a class="see-all" href="#">See All Hair &amp; Skin &rarr;</a></li>
-              </ul>
-            </div>
-            <div class="mega-col">
-              <h4>Learn</h4>
-              <ul>
-                <li><a href="#">Oral vs. topical minoxidil</a></li>
-                <li><a href="#">How much hair loss is normal?</a></li>
-                <li><a href="#">Treating cold sores fast</a></li>
-              </ul>
-            </div>
-            <div class="mega-feature">
-              <div>
-                <h4>Regrow hair from $20/mo</h4>
-                <p>Provider-prescribed treatments shipped free and discreetly.</p>
-              </div>
-              <a class="btn btn-sm btn-teal" href="#">Start Free Visit</a>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="has-mega">
-        <button class="mega-trigger" type="button" aria-expanded="false" aria-controls="mega-otc">
-          Over-The-Counter
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="mega-panel" id="mega-otc">
-          <div class="mega-inner mega-inner-3">
-            <div class="mega-col">
-              <h4>Shop</h4>
-              <ul>
-                <li><a href="#">Delay Wipes</a></li>
-                <li><a href="#">Fertility Hormone Test</a></li>
-                <li><a href="#">Testosterone Support Supplement</a></li>
-                <li><a href="#">Ovulation Test</a></li>
-                <li><a class="see-all" href="#">See All OTC &rarr;</a></li>
-              </ul>
-            </div>
-            <div class="mega-col">
-              <h4>Learn</h4>
-              <ul>
-                <li><a href="#">How at-home testing works</a></li>
-                <li><a href="#">Reading your hormone results</a></li>
-                <li><a href="#">Supplements vs. prescriptions</a></li>
-              </ul>
-            </div>
-            <div class="mega-feature">
-              <div>
-                <h4>No prescription needed</h4>
-                <p>Tests and supplements ship straight to your door, no visit required.</p>
-              </div>
-              <a class="btn btn-sm btn-teal" href="#">Shop OTC</a>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li><a href="#visit">How It Works</a></li>
-    </ul>
-    <div class="nav-right">
-      <a class="nav-login" href="#">Log In</a>
-      <a class="btn btn-sm btn-teal" href="#visit">Start Free Visit</a>
-      <button class="hamburger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#292524" stroke-width="2.2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="wordmark" href="#top">Formulated</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#philosophy">Philosophy</a></li>
+          <li><a href="#day">The Day</a></li>
+          <li><a href="#tour">2027 Tour</a></li>
+          <li><a href="#waitlist">Join Waitlist</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="#waitlist">Join Waitlist</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <span></span>
       </button>
     </div>
-  </div>
-  <div class="mobile-menu" id="mobile-menu">
-    <details>
-      <summary>Sexual Health</summary>
-      <ul>
-        <li><a href="#">Rapid Melts <span class="rx">&#8478;</span></a></li>
-        <li><a href="#">Daily Gummies <span class="rx">&#8478;</span></a></li>
-        <li><a href="#">Viagra&reg; <span class="rx">&#8478;</span></a></li>
-        <li><a href="#">Sildenafil (Generic of Viagra&reg;) <span class="rx">&#8478;</span></a></li>
-        <li><a href="#">Tadalafil (Generic of Cialis&reg;) <span class="rx">&#8478;</span></a></li>
-      </ul>
-    </details>
-    <details>
-      <summary>Weight Loss</summary>
-      <ul>
-        <li><a href="#">Ozempic&reg; <span class="rx">&#8478;</span></a></li>
-        <li><a href="#">Wegovy&reg; <span class="rx">&#8478;</span></a></li>
-        <li><a href="#">Zepbound&reg; <span class="rx">&#8478;</span></a></li>
-        <li><a href="#">Foundayo&trade; <span class="rx">&#8478;</span></a></li>
-        <li><a href="#">Compounded Semaglutide <span class="rx">&#8478;</span></a></li>
-      </ul>
-    </details>
-    <details>
-      <summary>Hair &amp; Skin</summary>
-      <ul>
-        <li><a href="#">3-in-1 Topical Spray <span class="rx">&#8478;</span></a></li>
-        <li><a href="#">Finasteride <span class="rx">&#8478;</span></a></li>
-        <li><a href="#">Oral Minoxidil <span class="rx">&#8478;</span></a></li>
-        <li><a href="#">Valacyclovir <span class="rx">&#8478;</span></a></li>
-      </ul>
-    </details>
-    <details>
-      <summary>Over-The-Counter</summary>
-      <ul>
-        <li><a href="#">Delay Wipes</a></li>
-        <li><a href="#">Fertility Hormone Test</a></li>
-        <li><a href="#">Testosterone Support Supplement</a></li>
-        <li><a href="#">Ovulation Test</a></li>
-      </ul>
-    </details>
-    <a class="mobile-link" href="#visit">How It Works</a>
-    <a class="mobile-link" href="#">Log In</a>
-    <div class="mobile-cta">
-      <a class="btn btn-teal" href="#visit">Start Free Visit</a>
+    <div class="wrap mobile-panel" id="mobile-nav">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#day">The Day</a>
+      <a href="#tour">2027 Tour</a>
+      <a href="#waitlist">Join Waitlist</a>
     </div>
-  </div>
-</nav>
+  </header>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-top">
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-kicker">
+          <span class="eyebrow">Formulated Presents</span>
+          <span class="eyebrow">formulated.com</span>
+        </div>
+        <h1>Making Meaning</h1>
+        <p class="hero-thesis">People have a deep-set desire they are not acting on. Today we build the courage to take action on our true nature.</p>
+        <p class="hero-meta">A focused, full-day live immersion hosted by Kyle Armour. Eight to twelve hours, in person, touring city to city across 2027.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#waitlist">Join the Waitlist</a>
+          <a class="btn btn-ghost" href="#tour">See 2027 Dates</a>
+        </div>
+        <div class="hero-rule">
+          <div class="hero-stat">
+            <strong>One full day</strong>
+            <span>8–12 hours, live and in person</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Your own formula</strong>
+            <span>Tools, clarity, and options for the life you want</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Thirteen dates</strong>
+            <span>Opening dates, then a 2027 tour</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="philosophy">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Philosophy</span>
+            <h2>The Divine Want</h2>
+          </div>
+          <p>Most people can name what they want. Fewer people move toward it. The gap is rarely a lack of information. It is hesitation, habit, and the quiet cost of staying where life already is.</p>
+        </div>
+        <div class="philosophy-grid">
+          <div>
+            <p>The Divine Want is the desire underneath the schedule: the work, the relationship, the place, the standard of living, the way of being that feels like your own. It is often specific. It is also easy to postpone.</p>
+            <p>People hesitate for ordinary reasons. Other people’s expectations feel safer. The current pattern is familiar. A clear want asks for a decision, and a decision can be reversed in public. So the want stays private, and the days keep their old shape.</p>
+            <p>Making Meaning is built for that moment. The day is a live room for honesty, practical models, and the first clean actions that follow from seeing your life without decoration. Each person leaves with tools and options they can apply to their own circumstances.</p>
+          </div>
+          <blockquote class="pull">When people choose courage and clarity in the same room, the want stops being a private thought. It becomes a set of options they can actually use.</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="day">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">The Single-Day Immersion</span>
+            <h2>What the day looks like</h2>
+          </div>
+          <p>A working day with a simple sequence: see clearly, loosen the old pattern, build a formula that fits your life, then take action you can continue after you leave.</p>
+        </div>
+        <div class="day-list">
+          <article class="day-item">
+            <div class="day-num">01</div>
+            <h3>Clarity &amp; Honesty</h3>
+            <p>Name what you want without softening it for comfort or audience. Separate inherited goals from the ones that are actually yours. Leave with a plain statement of the life you are willing to design.</p>
+          </article>
+          <article class="day-item">
+            <div class="day-num">02</div>
+            <h3>Rewriting the Pattern</h3>
+            <p>Look at the habits, stories, and delays that keep the want theoretical. Treat them as patterns you can revise. Practice a cleaner way of deciding.</p>
+          </article>
+          <article class="day-item">
+            <div class="day-num">03</div>
+            <h3>Building Your Own Formula</h3>
+            <p>Assemble practical tools and options around your constraints, values, and season of life. Leave with a usable formula of your own, fitted to the life you actually live.</p>
+          </article>
+          <article class="day-item">
+            <div class="day-num">04</div>
+            <h3>Taking Action</h3>
+            <p>Choose the next concrete moves: conversations, commitments, calendar changes, and the first week of follow-through. Courage here is specific. It looks like action you can keep.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tour">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">2027 Tour</span>
+            <h2>City to city</h2>
+          </div>
+          <p>Each date is a full-day, in-person immersion. Opening dates come first. The rest of the year continues across the tour. Join the waitlist for the city you care about.</p>
+        </div>
+        <table class="tour-table">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">City</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sat, Jan 2, 2027<span class="tour-tag opening">Opening Date</span></td>
+              <td class="tour-city">Chicago, IL</td>
+            </tr>
+            <tr>
+              <td>Sat, Jan 16, 2027<span class="tour-tag opening">Opening Date</span></td>
+              <td class="tour-city">San Juan, PR</td>
+            </tr>
+            <tr>
+              <td>Sat, Feb 6, 2027<span class="tour-tag">2027 Tour Date</span></td>
+              <td class="tour-city">Chicago, IL</td>
+            </tr>
+            <tr>
+              <td>Sat, Mar 20, 2027<span class="tour-tag">2027 Tour Date</span></td>
+              <td class="tour-city">San Juan, PR</td>
+            </tr>
+            <tr>
+              <td>Sat, Apr 17, 2027<span class="tour-tag">2027 Tour Date</span></td>
+              <td class="tour-city">Miami, FL</td>
+            </tr>
+            <tr>
+              <td>Sat, May 15, 2027<span class="tour-tag">2027 Tour Date</span></td>
+              <td class="tour-city">Austin, TX</td>
+            </tr>
+            <tr>
+              <td>Sat, Jun 12, 2027<span class="tour-tag">2027 Tour Date</span></td>
+              <td class="tour-city">Los Angeles, CA</td>
+            </tr>
+            <tr>
+              <td>Sat, Jul 10, 2027<span class="tour-tag">2027 Tour Date</span></td>
+              <td class="tour-city">New York City, NY</td>
+            </tr>
+            <tr>
+              <td>Sat, Aug 7, 2027<span class="tour-tag">2027 Tour Date</span></td>
+              <td class="tour-city">San Diego, CA</td>
+            </tr>
+            <tr>
+              <td>Sat, Sep 4, 2027<span class="tour-tag">2027 Tour Date</span></td>
+              <td class="tour-city">Chicago, IL</td>
+            </tr>
+            <tr>
+              <td>Sat, Oct 9, 2027<span class="tour-tag">2027 Tour Date</span></td>
+              <td class="tour-city">Nashville, TN</td>
+            </tr>
+            <tr>
+              <td>Sat, Nov 6, 2027<span class="tour-tag">2027 Tour Date</span></td>
+              <td class="tour-city">Phoenix, AZ</td>
+            </tr>
+            <tr>
+              <td>Sat, Dec 4, 2027<span class="tour-tag">2027 Tour Date</span></td>
+              <td class="tour-city">Denver, CO</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="tour-note">Dates and cities are planned for 2027. Venue details will be shared with the waitlist.</p>
+      </div>
+    </section>
+
+    <section class="waitlist" id="waitlist">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Waitlist</span>
+            <h2>Tell us your city</h2>
+          </div>
+          <p>Leave your email and the city you are most interested in. We will write when registration and venue details are ready.</p>
+        </div>
+
+        <!--
+          WAITLIST ENDPOINT
+          Set data-endpoint on the form below when you have a provider URL.
+
+          Formspree:
+            data-endpoint="https://formspree.io/f/YOUR_FORM_ID"
+
+          ConvertKit:
+            data-endpoint="https://app.convertkit.com/forms/YOUR_FORM_ID/subscriptions"
+            ConvertKit expects email_address. If you use ConvertKit, you may also
+            rename the email field to email_address, or map it in your form settings.
+
+          Beehiiv:
+            Use the subscribe/action URL from your Beehiiv embed or API form.
+            Field names may need to match Beehiiv’s expected keys.
+
+          Until data-endpoint is set, the form shows a confirmation on this page
+          and does not send the entry anywhere.
+        -->
+        <form class="form" id="waitlist-form" data-endpoint="" novalidate>
+          <div class="field field-email">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@email.com">
+          </div>
+          <div class="field">
+            <label for="city">City of interest</label>
+            <select id="city" name="city" required>
+              <option value="">Select a city</option>
+              <option value="Chicago, IL">Chicago, IL</option>
+              <option value="San Juan, PR">San Juan, PR</option>
+              <option value="Miami, FL">Miami, FL</option>
+              <option value="Austin, TX">Austin, TX</option>
+              <option value="Los Angeles, CA">Los Angeles, CA</option>
+              <option value="New York City, NY">New York City, NY</option>
+              <option value="San Diego, CA">San Diego, CA</option>
+              <option value="Nashville, TN">Nashville, TN</option>
+              <option value="Phoenix, AZ">Phoenix, AZ</option>
+              <option value="Denver, CO">Denver, CO</option>
+              <option value="Not sure yet">Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">Preferred date</label>
+            <select id="date" name="date">
+              <option value="">Any 2027 date</option>
+              <option value="2027-01-02">Sat, Jan 2, 2027 — Chicago, IL</option>
+              <option value="2027-01-16">Sat, Jan 16, 2027 — San Juan, PR</option>
+              <option value="2027-02-06">Sat, Feb 6, 2027 — Chicago, IL</option>
+              <option value="2027-03-20">Sat, Mar 20, 2027 — San Juan, PR</option>
+              <option value="2027-04-17">Sat, Apr 17, 2027 — Miami, FL</option>
+              <option value="2027-05-15">Sat, May 15, 2027 — Austin, TX</option>
+              <option value="2027-06-12">Sat, Jun 12, 2027 — Los Angeles, CA</option>
+              <option value="2027-07-10">Sat, Jul 10, 2027 — New York City, NY</option>
+              <option value="2027-08-07">Sat, Aug 7, 2027 — San Diego, CA</option>
+              <option value="2027-09-04">Sat, Sep 4, 2027 — Chicago, IL</option>
+              <option value="2027-10-09">Sat, Oct 9, 2027 — Nashville, TN</option>
+              <option value="2027-11-06">Sat, Nov 6, 2027 — Phoenix, AZ</option>
+              <option value="2027-12-04">Sat, Dec 4, 2027 — Denver, CO</option>
+            </select>
+          </div>
+          <button class="btn" type="submit">Join the Waitlist</button>
+          <p class="form-note">No ticket is reserved by this form. It records interest for Making Meaning in 2027.</p>
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
       <div>
-        <div class="hero-rating">
-          <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-          <span>4.8 &middot; Join Over 500K Patients</span>
-        </div>
-        <h1>Prescription care, <em>without the waiting room.</em></h1>
+        <div class="footer-brand">Formulated</div>
+        <p>Making Meaning · formulated.com</p>
       </div>
-      <ul class="hero-checks" aria-label="Why patients choose Formulated">
-        <li>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f6f62" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          US-licensed providers, real care
-        </li>
-        <li>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f6f62" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          FDA-approved options available
-        </li>
-        <li>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f6f62" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          Lowest prices, with or without insurance
-        </li>
-        <li>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f6f62" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          Get started 100% online
-        </li>
-      </ul>
+      <p>© 2026–2027 Formulated</p>
     </div>
+  </footer>
 
-    <div class="bento">
-      <a class="bento-big bento-wl" href="#visit">
-        <div class="bento-art" aria-hidden="true"></div>
-        <div class="bento-pen" aria-hidden="true"></div>
-        <div class="bento-tab" aria-hidden="true"></div>
-        <span class="bento-kicker">Weight Loss</span>
-        <h2>Start your weight loss today</h2>
-        <span class="bento-stat">&darr; Lose up to 20% of your body weight*</span>
-        <span class="btn btn-sm btn-light">Find My Rx Match</span>
-      </a>
-      <a class="bento-big bento-sx" href="#shop">
-        <div class="bento-art" aria-hidden="true"></div>
-        <span class="bento-kicker">New</span>
-        <h2>Fast-acting, long-lasting Rapid Melts</h2>
-        <span class="bento-stat">Compounded for performance, on your schedule</span>
-        <span class="btn btn-sm">Get Started</span>
-      </a>
-      <div class="bento-row">
-        <a class="bento-small" href="#shop">
-          <span class="bento-small-label">
-            <span class="bento-dot" style="background: var(--tile-butter);" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8f6620" stroke-width="2"><path d="M12 21c4-3 7-6.5 7-10.5A5.5 5.5 0 0 0 12 6a5.5 5.5 0 0 0-7 4.5C5 14.5 8 18 12 21z"/></svg>
-            </span>
-            <span><h3>Have better sex</h3><small>From $2/dose</small></span>
-          </span>
-          <span class="bento-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#292524" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="bento-small" href="#shop">
-          <span class="bento-small-label">
-            <span class="bento-dot" style="background: var(--tile-sage);" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f6f62" stroke-width="2"><path d="M16 4h4v4M20 4l-7 7M8 20H4v-4M4 20l7-7"/></svg>
-            </span>
-            <span><h3>Lose weight</h3><small>GLP-1s in stock</small></span>
-          </span>
-          <span class="bento-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#292524" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="bento-small" href="#shop">
-          <span class="bento-small-label">
-            <span class="bento-dot" style="background: var(--tile-sky);" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#44606a" stroke-width="2"><path d="M3 20c3-6 7-9 9-9s6 3 9 9M12 11V4M9 6l3-3 3 3"/></svg>
-            </span>
-            <span><h3>Regrow hair</h3><small>From $20/mo</small></span>
-          </span>
-          <span class="bento-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#292524" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="bento-small" href="#shop">
-          <span class="bento-small-label">
-            <span class="bento-dot" style="background: var(--tile-blush);" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a96f53" stroke-width="2"><path d="M9 3h6v4l4 9a4 4 0 0 1-4 5H7a4 4 0 0 1-4-5l4-9V3z"/><path d="M7 14h10"/></svg>
-            </span>
-            <span><h3>Get a health check</h3><small>At-home test kits</small></span>
-          </span>
-          <span class="bento-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#292524" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-      </div>
-    </div>
-    <p class="fineprint hero-fineprint">*Average weight loss across clinical studies of GLP-1 medications at maintenance doses, alongside diet and exercise. Individual results vary. Prescription products require an online consultation with a licensed healthcare provider who will determine if a prescription is appropriate.</p>
-  </div>
-</header>
+  <script>
+    (function () {
+      var menuBtn = document.querySelector(".menu-btn");
+      var mobileNav = document.getElementById("mobile-nav");
 
-<section class="breakthrough">
-  <h2 class="reveal">Your weight loss <em>breakthrough is here.</em></h2>
-  <p class="reveal">Access our full GLP-1 lineup, from branded pens and pills to compounded options, with pricing that finally makes sense.</p>
-  <a class="btn btn-light reveal" href="#visit">See If You Qualify</a>
-  <p class="fineprint">Safety info: GLP-1 medications may have serious side effects, including possible thyroid tumors. Do not use if you or your family have a history of medullary thyroid carcinoma (MTC) or multiple endocrine neoplasia syndrome type 2 (MEN 2). Read full safety information on each treatment page. Compounded medications are prepared by state-licensed pharmacies; they are not FDA-approved and do not undergo FDA review for safety, effectiveness, or manufacturing quality.</p>
-</section>
-
-<section class="shop" id="shop">
-  <div class="wrap">
-    <div class="shop-head reveal">
-      <span class="eyebrow">Treatments</span>
-      <h2 class="section-title">Affordable, convenient prescriptions with expert care.</h2>
-    </div>
-    <div class="tabs reveal" role="tablist" aria-label="Filter treatments by category">
-      <button class="tab active" type="button" data-filter="all" role="tab" aria-selected="true">Most Popular</button>
-      <button class="tab" type="button" data-filter="sexual" role="tab" aria-selected="false">Sexual Health</button>
-      <button class="tab" type="button" data-filter="weight" role="tab" aria-selected="false">Weight Loss</button>
-      <button class="tab" type="button" data-filter="hair" role="tab" aria-selected="false">Hair &amp; Skin</button>
-      <button class="tab" type="button" data-filter="otc" role="tab" aria-selected="false">Over-The-Counter</button>
-    </div>
-    <div class="shop-row reveal">
-      <article class="product-card" data-cat="sexual">
-        <div class="product-img" style="background: var(--tile-butter);">
-          <div class="spec-chips" aria-hidden="true">
-            <span class="spec-chip">Generic</span>
-            <span class="spec-chip">FDA-Approved</span>
-          </div>
-          <span class="best-chip">Best Seller</span>
-          <div class="med-pill" role="img" aria-label="Sildenafil tablet"></div>
-        </div>
-        <div class="product-body">
-          <span class="stock">In stock via Formulated</span>
-          <h3>Sildenafil <span class="rx">&#8478;</span></h3>
-          <p class="product-key">Generic of Viagra&reg; &middot; Up to 90% cheaper than branded</p>
-          <div class="product-meta">
-            <span class="product-price">From $2<small>/dose</small></span>
-          </div>
-          <div class="product-btns">
-            <a class="btn btn-xs" href="#visit">Get Started</a>
-            <a class="btn btn-xs btn-ghost" href="#">Learn More</a>
-          </div>
-          <a class="product-info-link" href="#faq">Important safety information</a>
-        </div>
-      </article>
-      <article class="product-card" data-cat="sexual">
-        <div class="product-img" style="background: var(--tile-blush);">
-          <div class="spec-chips" aria-hidden="true">
-            <span class="spec-chip">Compounded</span>
-            <span class="spec-chip">Sublingual</span>
-          </div>
-          <span class="best-chip">New</span>
-          <div class="med-oval" role="img" aria-label="Rapid Melts sublingual tablet"></div>
-        </div>
-        <div class="product-body">
-          <span class="stock">In stock via Formulated</span>
-          <h3>Rapid Melts <span class="rx">&#8478;</span></h3>
-          <p class="product-key">Works in about 15 minutes*, lasts up to 36 hours</p>
-          <div class="product-meta">
-            <span class="product-price">From $4<small>/dose</small></span>
-          </div>
-          <div class="product-btns">
-            <a class="btn btn-xs" href="#visit">Get Started</a>
-            <a class="btn btn-xs btn-ghost" href="#">Learn More</a>
-          </div>
-          <a class="product-info-link" href="#faq">Important safety information</a>
-        </div>
-      </article>
-      <article class="product-card" data-cat="weight">
-        <div class="product-img" style="background: var(--tile-sage);">
-          <div class="spec-chips" aria-hidden="true">
-            <span class="spec-chip">Semaglutide</span>
-            <span class="spec-chip">Weekly Injection</span>
-          </div>
-          <div class="med-pen" role="img" aria-label="Wegovy injection pen"></div>
-        </div>
-        <div class="product-body">
-          <span class="stock">Supply available</span>
-          <h3>Wegovy&reg; <span class="rx">&#8478;</span></h3>
-          <p class="product-key">semaglutide &middot; FDA-approved for weight loss</p>
-          <div class="product-meta">
-            <span class="product-price">From $199<small>/mo&dagger;</small></span>
-          </div>
-          <div class="product-btns">
-            <a class="btn btn-xs" href="#visit">Get Started</a>
-            <a class="btn btn-xs btn-ghost" href="#">Learn More</a>
-          </div>
-          <a class="product-info-link" href="#faq">Important safety information</a>
-        </div>
-      </article>
-      <article class="product-card" data-cat="weight">
-        <div class="product-img" style="background: var(--tile-sky);">
-          <div class="spec-chips" aria-hidden="true">
-            <span class="spec-chip">Tirzepatide</span>
-            <span class="spec-chip">Weekly Injection</span>
-          </div>
-          <div class="med-pen" role="img" aria-label="Zepbound injection pen"></div>
-        </div>
-        <div class="product-body">
-          <span class="stock">Supply available</span>
-          <h3>Zepbound&reg; <span class="rx">&#8478;</span></h3>
-          <p class="product-key">tirzepatide &middot; FDA-approved for weight loss</p>
-          <div class="product-meta">
-            <span class="product-price">From $299<small>/mo&dagger;</small></span>
-          </div>
-          <div class="product-btns">
-            <a class="btn btn-xs" href="#visit">Get Started</a>
-            <a class="btn btn-xs btn-ghost" href="#">Learn More</a>
-          </div>
-          <a class="product-info-link" href="#faq">Important safety information</a>
-        </div>
-      </article>
-      <article class="product-card" data-cat="weight">
-        <div class="product-img" style="background: var(--cream-deep);">
-          <div class="spec-chips" aria-hidden="true">
-            <span class="spec-chip">Orforglipron</span>
-            <span class="spec-chip">Daily Pill</span>
-          </div>
-          <span class="best-chip">New</span>
-          <div class="med-pill" role="img" aria-label="Foundayo pill"></div>
-        </div>
-        <div class="product-body">
-          <span class="stock">In stock via Formulated</span>
-          <h3>Foundayo&trade; <span class="rx">&#8478;</span></h3>
-          <p class="product-key">orforglipron &middot; The GLP-1 pill, no needles</p>
-          <div class="product-meta">
-            <span class="product-price">From $149<small>/mo&dagger;</small></span>
-          </div>
-          <div class="product-btns">
-            <a class="btn btn-xs" href="#visit">Get Started</a>
-            <a class="btn btn-xs btn-ghost" href="#">Learn More</a>
-          </div>
-          <a class="product-info-link" href="#faq">Important safety information</a>
-        </div>
-      </article>
-      <article class="product-card" data-cat="hair">
-        <div class="product-img" style="background: var(--tile-sky);">
-          <div class="spec-chips" aria-hidden="true">
-            <span class="spec-chip">Compounded</span>
-            <span class="spec-chip">Topical</span>
-          </div>
-          <div class="med-spray" role="img" aria-label="3-in-1 topical hair spray bottle"></div>
-        </div>
-        <div class="product-body">
-          <span class="stock">In stock via Formulated</span>
-          <h3>3-in-1 Topical Spray <span class="rx">&#8478;</span></h3>
-          <p class="product-key">finasteride + minoxidil + biotin, one daily spray</p>
-          <div class="product-meta">
-            <span class="product-price">From $35<small>/mo</small></span>
-          </div>
-          <div class="product-btns">
-            <a class="btn btn-xs" href="#visit">Get Started</a>
-            <a class="btn btn-xs btn-ghost" href="#">Learn More</a>
-          </div>
-          <a class="product-info-link" href="#faq">Important safety information</a>
-        </div>
-      </article>
-      <article class="product-card" data-cat="hair">
-        <div class="product-img" style="background: var(--tile-sage);">
-          <div class="spec-chips" aria-hidden="true">
-            <span class="spec-chip">Generic</span>
-            <span class="spec-chip">Daily Pill</span>
-          </div>
-          <div class="med-pill" role="img" aria-label="Finasteride tablet"></div>
-        </div>
-        <div class="product-body">
-          <span class="stock">In stock via Formulated</span>
-          <h3>Finasteride <span class="rx">&#8478;</span></h3>
-          <p class="product-key">Generic of Propecia&reg; &middot; For male pattern hair loss</p>
-          <div class="product-meta">
-            <span class="product-price">From $20<small>/mo</small></span>
-          </div>
-          <div class="product-btns">
-            <a class="btn btn-xs" href="#visit">Get Started</a>
-            <a class="btn btn-xs btn-ghost" href="#">Learn More</a>
-          </div>
-          <a class="product-info-link" href="#faq">Important safety information</a>
-        </div>
-      </article>
-      <article class="product-card" data-cat="hair">
-        <div class="product-img" style="background: var(--tile-blush);">
-          <div class="spec-chips" aria-hidden="true">
-            <span class="spec-chip">Generic</span>
-            <span class="spec-chip">Antiviral</span>
-          </div>
-          <div class="med-box" role="img" aria-label="Valacyclovir box"></div>
-        </div>
-        <div class="product-body">
-          <span class="stock">In stock via Formulated</span>
-          <h3>Valacyclovir <span class="rx">&#8478;</span></h3>
-          <p class="product-key">Generic of Valtrex&reg; &middot; For cold sore outbreaks</p>
-          <div class="product-meta">
-            <span class="product-price">From $25<small>/treatment</small></span>
-          </div>
-          <div class="product-btns">
-            <a class="btn btn-xs" href="#visit">Get Started</a>
-            <a class="btn btn-xs btn-ghost" href="#">Learn More</a>
-          </div>
-          <a class="product-info-link" href="#faq">Important safety information</a>
-        </div>
-      </article>
-      <article class="product-card" data-cat="otc">
-        <div class="product-img" style="background: var(--cream-deep);">
-          <div class="spec-chips" aria-hidden="true">
-            <span class="spec-chip">No Rx Needed</span>
-            <span class="spec-chip">At-Home Kit</span>
-          </div>
-          <div class="med-box" role="img" aria-label="Fertility hormone test kit"></div>
-        </div>
-        <div class="product-body">
-          <span class="stock">In stock via Formulated</span>
-          <h3>Fertility Hormone Test</h3>
-          <p class="product-key">At-home collection, lab-reviewed results</p>
-          <div class="product-meta">
-            <span class="product-price">$99<small>/kit</small></span>
-          </div>
-          <div class="product-btns">
-            <a class="btn btn-xs" href="#">Add To Cart</a>
-            <a class="btn btn-xs btn-ghost" href="#">Learn More</a>
-          </div>
-          <a class="product-info-link" href="#faq">How testing works</a>
-        </div>
-      </article>
-      <article class="product-card" data-cat="otc">
-        <div class="product-img" style="background: var(--tile-butter);">
-          <div class="spec-chips" aria-hidden="true">
-            <span class="spec-chip">No Rx Needed</span>
-            <span class="spec-chip">Supplement</span>
-          </div>
-          <div class="med-spray" role="img" aria-label="Testosterone support supplement bottle"></div>
-        </div>
-        <div class="product-body">
-          <span class="stock">In stock via Formulated</span>
-          <h3>Testosterone Support</h3>
-          <p class="product-key">Daily supplement &middot; Third-party tested</p>
-          <div class="product-meta">
-            <span class="product-price">$39<small>/mo</small></span>
-          </div>
-          <div class="product-btns">
-            <a class="btn btn-xs" href="#">Add To Cart</a>
-            <a class="btn btn-xs btn-ghost" href="#">Learn More</a>
-          </div>
-          <a class="product-info-link" href="#faq">Full ingredient information</a>
-        </div>
-      </article>
-    </div>
-    <div class="shop-foot reveal">
-      <a class="btn btn-ghost" href="#visit">Not sure? Start A Free Visit</a>
-    </div>
-    <p class="fineprint shop-disclaimer reveal">Prescription (&#8478;) products require an online consultation with a US-licensed healthcare provider who will determine if a prescription is appropriate. *On average, after the tablet dissolves; individual results vary. &dagger;Price reflects medication only for eligible cash-pay patients; membership and provider fees may apply. Compounded products are not FDA-approved and do not undergo FDA review for safety, effectiveness, or manufacturing quality. Brand-name medications are dispensed when prescribed; generics are FDA-approved equivalents of their branded counterparts.</p>
-  </div>
-</section>
-
-<div class="wrap panels">
-  <div class="panel panel-wl reveal">
-    <div class="panel-copy">
-      <span class="panel-kicker">Weight Management</span>
-      <h3>Lose up to 20% of your weight.*</h3>
-      <ul class="panel-checks">
-        <li>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          Access to Wegovy&reg;, Zepbound&reg; &amp; other branded GLP-1s
-        </li>
-        <li>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          Ongoing clinical guidance from licensed providers
-        </li>
-        <li>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          Insurance navigation support, HSA &amp; FSA eligible
-        </li>
-        <li>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          Compounded options when clinically appropriate
-        </li>
-      </ul>
-      <a class="btn btn-light" href="#visit">Explore Weight Loss</a>
-      <p class="panel-fineprint">*Average results across clinical studies at maintenance doses with diet and exercise. Take precaution with, and read all warnings concerning, GLP-1s. Do not use with a personal or family history of MTC or MEN 2.</p>
-    </div>
-    <div class="panel-visual" aria-hidden="true">
-      <div class="med-pen"></div>
-      <div class="med-pill" style="width: 54px; height: 54px;"></div>
-      <span class="panel-watermark serif">Unlock Your Potential</span>
-    </div>
-  </div>
-
-  <div class="panel panel-sx reveal">
-    <div class="panel-copy">
-      <span class="panel-kicker">Sexual Health</span>
-      <h3>Better sex, on your schedule.</h3>
-      <ul class="panel-checks">
-        <li>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          FDA-approved generics up to 90% cheaper than branded
-        </li>
-        <li>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          Daily and as-needed options to fit your life
-        </li>
-        <li>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          Discreet packaging, free shipping, no awkward pharmacy runs
-        </li>
-        <li>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          Message your provider anytime, included
-        </li>
-      </ul>
-      <a class="btn btn-light" href="#visit">Explore Sexual Health</a>
-    </div>
-    <div class="panel-visual" aria-hidden="true">
-      <div class="med-oval"></div>
-      <div class="med-pill" style="width: 54px; height: 54px;"></div>
-      <span class="panel-watermark serif">Get Your Edge Back</span>
-    </div>
-  </div>
-</div>
-
-<section class="convenient">
-  <div class="wrap">
-    <div class="reveal" style="text-align:center; max-width: 620px; margin: 0 auto;">
-      <h2 class="section-title">100% online,<br>100% convenient.</h2>
-    </div>
-    <div class="conv-grid">
-      <div class="conv-tile reveal">
-        <div class="conv-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f6f62" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5 8.38 8.38 0 0 1 8.5 8.5z"/></svg>
-        </div>
-        <h3>Message your provider 24/7</h3>
-      </div>
-      <div class="conv-tile reveal">
-        <div class="conv-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f6f62" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 15h6"/></svg>
-        </div>
-        <h3>Manage every goal in one place</h3>
-      </div>
-      <div class="conv-tile reveal">
-        <div class="conv-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f6f62" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <h3>FDA-approved treatments, licensed US pharmacies</h3>
-      </div>
-      <div class="conv-tile reveal">
-        <div class="conv-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f6f62" stroke-width="2"><rect x="1" y="6" width="14" height="11" rx="2"/><path d="M15 9h4l3 4v4h-7M5.5 20a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6zM17.5 20a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z"/></svg>
-        </div>
-        <h3>Fast, free, discreet shipping</h3>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="members" id="reviews">
-  <div class="wrap">
-    <div class="members-grid">
-      <div class="member-tiles reveal" aria-label="Formulated patients">
-        <div class="member-tile m1"><span class="member-name">Sonia <small>&middot; Patient</small></span></div>
-        <div class="member-tile m2"><span class="member-name">James <small>&middot; Patient</small></span></div>
-        <div class="member-tile m3"><span class="member-name">Chaleeta <small>&middot; Patient</small></span></div>
-        <div class="member-tile m4"><span class="member-name">Dave <small>&middot; Patient</small></span></div>
-        <div class="member-tile m5"><span class="member-name">Valjean <small>&middot; Patient</small></span></div>
-        <div class="member-tile m6"><span class="member-name">Olivia <small>&middot; Patient</small></span></div>
-      </div>
-      <div class="members-stats reveal">
-        <div class="approve">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#235448" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
-          95% love their experience*
-        </div>
-        <div class="big-num serif">500,000+</div>
-        <div class="big-label">patients and counting</div>
-        <div class="member-quote">
-          <blockquote>"Since losing 40 pounds through Formulated, my day-to-day life has changed dramatically. Someone is always there to walk you through the program."</blockquote>
-          <cite>Kerry <small>&middot; Formulated patient</small></cite>
-        </div>
-        <p class="fineprint" style="margin-top: 24px;">*Based on a 2026 survey of active patients. Individual results and experiences vary. Reviews reflect verified patients across various treatments.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="experts" id="experts">
-  <div class="wrap">
-    <div class="experts-grid">
-      <div class="reveal">
-        <span class="eyebrow">Our Providers</span>
-        <h2 class="section-title">Backed by the country's leading clinicians.</h2>
-        <p class="section-sub">Our medical team of board-certified providers and advisors guides every treatment protocol, so high-quality care is easier for millions of patients to reach.</p>
-        <ul class="experts-creds">
-          <li>
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2f6f62" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
-            <div>
-              <h4>Board-certified</h4>
-              <p>20+ years of combined experience across medical specialties</p>
-            </div>
-          </li>
-          <li>
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2f6f62" stroke-width="2" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-1.5z"/><path d="M9 7h6M9 11h6"/></svg>
-            <div>
-              <h4>Research-led</h4>
-              <p>Published studies in top peer-reviewed medical journals</p>
-            </div>
-          </li>
-          <li>
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2f6f62" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <div>
-              <h4>Patient-first</h4>
-              <p>Evidence-based protocols with personalized support every step</p>
-            </div>
-          </li>
-        </ul>
-        <a class="btn btn-ghost" href="#" style="margin-top: 34px;">Meet Our Medical Team</a>
-      </div>
-      <div class="expert-cards reveal">
-        <article class="expert-card">
-          <div class="expert-photo e1" aria-hidden="true"><div class="silhouette"></div></div>
-          <div class="expert-body">
-            <h3>Dr. Maya Okafor, MD</h3>
-            <p class="expert-role">Chief Medical Officer</p>
-            <ul class="expert-creds">
-              <li>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f5a53" stroke-width="2.2" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5zM6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg>
-                Board-certified, Internal &amp; Obesity Medicine
-              </li>
-              <li>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f5a53" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M9 13l-1.5 8L12 18.5 16.5 21 15 13"/></svg>
-                15+ years in telehealth and preventive care
-              </li>
-            </ul>
-          </div>
-        </article>
-        <article class="expert-card">
-          <div class="expert-photo e2" aria-hidden="true"><div class="silhouette"></div></div>
-          <div class="expert-body">
-            <h3>Dr. Elias Marsh, PharmD</h3>
-            <p class="expert-role">Head of Pharmacy</p>
-            <ul class="expert-creds">
-              <li>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f5a53" stroke-width="2.2" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5zM6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg>
-                Licensed compounding pharmacist
-              </li>
-              <li>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f5a53" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M9 13l-1.5 8L12 18.5 16.5 21 15 13"/></svg>
-                20+ years in sterile compounding operations
-              </li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="how">
-  <div class="wrap">
-    <div class="reveal" style="text-align:center; max-width: 620px; margin: 0 auto;">
-      <span class="eyebrow">How It Works</span>
-      <h2 class="section-title">Feel better about your health.</h2>
-    </div>
-    <div class="how-grid">
-      <div class="how-card reveal">
-        <div class="how-num" aria-hidden="true">01</div>
-        <h3>Start your online visit</h3>
-        <p>Share your health history and goals in a few minutes, at a time that works best for you. No appointment, no waiting room.</p>
-      </div>
-      <div class="how-card reveal">
-        <div class="how-num" aria-hidden="true">02</div>
-        <h3>Get the answers you need</h3>
-        <p>A US-licensed provider reviews your visit, answers your questions, and prescribes treatment if it's right for you, from diagnosis to ongoing care.</p>
-      </div>
-      <div class="how-card reveal">
-        <div class="how-num" aria-hidden="true">03</div>
-        <h3>Enjoy 24/7 peace of mind</h3>
-        <p>Your treatment ships free in discreet packaging from a licensed US pharmacy, and your care team is a message away whenever you need them.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="quiz-section" id="visit">
-  <div class="wrap">
-    <div class="quiz-grid">
-      <div class="reveal">
-        <span class="eyebrow">Free Online Visit</span>
-        <h2 class="section-title">Your provider is online and ready to see you.</h2>
-        <p class="section-sub">A few questions today. A treatment plan reviewed by a US-licensed provider, often within 24 hours. See your options before you pay for anything.</p>
-        <ul class="quiz-points">
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fc6bb" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-            Real providers review every visit, no bots, no shortcuts
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fc6bb" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-            Prescribed only if treatment is appropriate for you
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fc6bb" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-            Private, secure, and HIPAA-compliant from start to finish
-          </li>
-        </ul>
-      </div>
-      <div class="reveal">
-        <div class="quiz-card">
-          <h3>How can we help you today?</h3>
-          <p>A quick preview. The full visit takes about 5 minutes.</p>
-          <div class="quiz-q">
-            <div class="quiz-q-label">What would you like to treat?</div>
-            <div class="quiz-opts" role="group" aria-label="Treatment area options">
-              <button class="quiz-opt sel" type="button" aria-pressed="true">Weight loss</button>
-              <button class="quiz-opt" type="button" aria-pressed="false">Sexual health</button>
-              <button class="quiz-opt" type="button" aria-pressed="false">Hair loss</button>
-              <button class="quiz-opt" type="button" aria-pressed="false">Skin</button>
-            </div>
-          </div>
-          <div class="quiz-q">
-            <div class="quiz-q-label">Do you have a treatment in mind already?</div>
-            <div class="quiz-opts" role="group" aria-label="Treatment preference options">
-              <button class="quiz-opt" type="button" aria-pressed="false">Yes, I know what I want</button>
-              <button class="quiz-opt sel" type="button" aria-pressed="true">Recommend for me</button>
-            </div>
-          </div>
-          <a class="btn btn-teal" href="#">Start My Free Visit</a>
-          <p class="fineprint">Free visit for new patients. A prescription is never guaranteed; a licensed provider determines if treatment is appropriate.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="guide" id="guide">
-  <div class="wrap">
-    <div class="guide-head reveal">
-      <div>
-        <span class="eyebrow">Health Guide</span>
-        <h2 class="section-title">Learn before you treat.</h2>
-      </div>
-      <a class="btn btn-ghost" href="#">Browse All Articles</a>
-    </div>
-    <div class="guide-grid">
-      <a class="guide-card reveal" href="#">
-        <div class="guide-img gi1" aria-hidden="true"></div>
-        <div class="guide-body">
-          <h3>Sildenafil vs. tadalafil: what's the difference?</h3>
-          <span class="guide-read">4 min read <span aria-hidden="true">&rarr;</span></span>
-        </div>
-      </a>
-      <a class="guide-card reveal" href="#">
-        <div class="guide-img gi2" aria-hidden="true"></div>
-        <div class="guide-body">
-          <h3>Guide to oral GLP-1s for weight loss</h3>
-          <span class="guide-read">7 min read <span aria-hidden="true">&rarr;</span></span>
-        </div>
-      </a>
-      <a class="guide-card reveal" href="#">
-        <div class="guide-img gi3" aria-hidden="true"></div>
-        <div class="guide-body">
-          <h3>Oral minoxidil vs. topical: pros and cons</h3>
-          <span class="guide-read">5 min read <span aria-hidden="true">&rarr;</span></span>
-        </div>
-      </a>
-      <a class="guide-card reveal" href="#">
-        <div class="guide-img gi4" aria-hidden="true"></div>
-        <div class="guide-body">
-          <h3>What is a compounding pharmacy, exactly?</h3>
-          <span class="guide-read">6 min read <span aria-hidden="true">&rarr;</span></span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="faq" id="faq">
-  <div class="wrap">
-    <div class="reveal" style="text-align:center;">
-      <span class="eyebrow">FAQ</span>
-      <h2 class="section-title">Good questions, straight answers.</h2>
-    </div>
-    <div class="faq-list">
-      <details class="faq-item reveal">
-        <summary>How do online prescriptions work?</summary>
-        <p>You complete an online visit sharing your health history, symptoms, and goals. A US-licensed provider reviews it, follows up with any questions, and writes a prescription if treatment is appropriate for you. Your medication then ships from a licensed US pharmacy. A prescription is never guaranteed.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>Are generics the same as the branded medication?</summary>
-        <p>Generic medications contain the same active ingredient at the same strength as their branded counterparts and are FDA-approved as equivalents. They typically cost dramatically less because the original patent has expired.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>What are compounded medications?</summary>
-        <p>Compounded medications are prepared by state-licensed compounding pharmacies, customized in form or dosage when a provider determines that is appropriate for you. Although compounded drugs are permitted to be prescribed under federal law, they are not FDA-approved and do not undergo FDA review for safety, effectiveness, or manufacturing quality.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>Do you take insurance?</summary>
-        <p>Most of our pricing is designed to be affordable without insurance, and many treatments are HSA and FSA eligible. For select branded medications, our team can help you navigate insurance coverage and manufacturer savings programs.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>Is my information private?</summary>
-        <p>Yes. Your visits, messages, and health information are handled on a secure, HIPAA-compliant platform, and every order ships in plain, discreet packaging.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="final">
-  <div class="wrap">
-    <h2 class="reveal">Total care. <em>Totally different.</em></h2>
-    <p class="reveal">Join 500,000+ patients who skipped the waiting room and found care that fits their life.</p>
-    <div class="final-actions reveal">
-      <a class="btn btn-light" href="#visit">Start My Free Visit</a>
-      <a class="btn btn-ghost" href="#shop">Browse Treatments</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <span class="logo">formulated</span>
-        <p>Prescription care and compounded treatments from US-licensed providers and pharmacies, 100% online.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Popular</h4>
-        <ul>
-          <li><a href="#shop">Weight Loss</a></li>
-          <li><a href="#shop">Sildenafil</a></li>
-          <li><a href="#shop">Wegovy&reg;</a></li>
-          <li><a href="#shop">Finasteride</a></li>
-          <li><a href="#shop">Valacyclovir</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>About</h4>
-        <ul>
-          <li><a href="#experts">Medical Team</a></li>
-          <li><a href="#guide">Health Guide</a></li>
-          <li><a href="#reviews">Patient Reviews</a></li>
-          <li><a href="#">Quality &amp; Safety</a></li>
-          <li><a href="#">Careers</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Support</h4>
-        <ul>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#">Contact Us</a></li>
-          <li><a href="#">Returns &amp; Refunds</a></li>
-          <li><a href="#">Manage Plan</a></li>
-          <li><a href="#">Accessibility</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-legal">
-      <p>Prescription products require an online consultation with a US-licensed healthcare provider who will determine if a prescription is appropriate. A prescription is never guaranteed. Controlled substances are not available through Formulated. In certain situations, where clinically appropriate, a provider may prescribe compounded medication prepared by a state-licensed compounding pharmacy. Compounded drugs are permitted to be prescribed under federal law but are not FDA-approved and do not undergo FDA review for safety, effectiveness, or manufacturing quality.</p>
-      <p>Viagra&reg; is a registered trademark of Viatris Inc. Cialis&reg; is a registered trademark of Eli Lilly and Company. Ozempic&reg; and Wegovy&reg; are registered trademarks of Novo Nordisk A/S. Zepbound&reg; is a registered trademark and Foundayo&trade; is a trademark of Eli Lilly and Company. Propecia&reg; is a registered trademark of Merck &amp; Co. Valtrex&reg; is a registered trademark of GSK. Formulated is not affiliated with or endorsed by these companies. Statements about over-the-counter supplements have not been evaluated by the FDA; supplements are not intended to diagnose, treat, cure, or prevent any disease.</p>
-      <p>The information on this site is not a substitute for professional medical advice and is for informational purposes only. Individual results may vary. If you are experiencing a medical emergency, call 911.</p>
-      <p>&copy; 2026 Formulated. All rights reserved. &middot; Terms &amp; Conditions &middot; Privacy Policy &middot; Telehealth Consent &middot; Consumer Health Data Privacy &middot; Your Privacy Choices</p>
-    </div>
-  </div>
-  <div class="footer-watermark" aria-hidden="true">formulated</div>
-</footer>
-
-<script>
-  (function () {
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var items = document.querySelectorAll('.reveal');
-    if (reduced || !('IntersectionObserver' in window)) {
-      items.forEach(function (el) { el.classList.add('in'); });
-    } else {
-      var obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            obs.unobserve(entry.target);
-          }
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener("click", function () {
+          var open = mobileNav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
         });
-      }, { threshold: 0.1 });
-      items.forEach(function (el) { obs.observe(el); });
-    }
-
-    // Quiz option pills
-    document.querySelectorAll('.quiz-opts').forEach(function (group) {
-      group.addEventListener('click', function (e) {
-        var btn = e.target.closest('.quiz-opt');
-        if (!btn) return;
-        group.querySelectorAll('.quiz-opt').forEach(function (b) {
-          b.classList.remove('sel');
-          b.setAttribute('aria-pressed', 'false');
+        mobileNav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            mobileNav.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.setAttribute("aria-label", "Open menu");
+          });
         });
-        btn.classList.add('sel');
-        btn.setAttribute('aria-pressed', 'true');
-      });
-    });
+      }
 
-    // Treatment tabs filter
-    var tabs = document.querySelectorAll('.tab');
-    var cards = document.querySelectorAll('.product-card');
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        tabs.forEach(function (t) {
-          t.classList.remove('active');
-          t.setAttribute('aria-selected', 'false');
-        });
-        tab.classList.add('active');
-        tab.setAttribute('aria-selected', 'true');
-        var f = tab.dataset.filter;
-        cards.forEach(function (card) {
-          card.classList.toggle('hide', f !== 'all' && card.dataset.cat !== f);
-        });
-      });
-    });
+      var form = document.getElementById("waitlist-form");
+      var statusEl = document.getElementById("form-status");
+      if (!form || !statusEl) return;
 
-    // Mega menus: click and keyboard support (hover handled in CSS)
-    function closeAllMegas() {
-      document.querySelectorAll('.has-mega.open').forEach(function (m) {
-        m.classList.remove('open');
-        m.querySelector('.mega-trigger').setAttribute('aria-expanded', 'false');
-      });
-    }
-    document.querySelectorAll('.has-mega').forEach(function (mega) {
-      var trigger = mega.querySelector('.mega-trigger');
-      trigger.addEventListener('click', function () {
-        var wasOpen = mega.classList.contains('open');
-        closeAllMegas();
-        if (!wasOpen) {
-          mega.classList.add('open');
-          trigger.setAttribute('aria-expanded', 'true');
+      function showStatus(message, isError) {
+        statusEl.textContent = message;
+        statusEl.classList.add("show");
+        statusEl.classList.toggle("error", Boolean(isError));
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var email = form.email.value.trim();
+        var city = form.city.value;
+        var endpoint = (form.getAttribute("data-endpoint") || "").trim();
+
+        if (!email || email.indexOf("@") === -1) {
+          showStatus("Please enter a valid email address.", true);
+          form.email.focus();
+          return;
         }
-      });
-      mega.querySelectorAll('.mega-panel a').forEach(function (link) {
-        link.addEventListener('click', closeAllMegas);
-      });
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeAllMegas();
-    });
-    document.addEventListener('click', function (e) {
-      if (!e.target.closest('.has-mega')) closeAllMegas();
-    });
+        if (!city) {
+          showStatus("Please choose a city of interest.", true);
+          form.city.focus();
+          return;
+        }
 
-    // Mobile hamburger menu
-    var burger = document.querySelector('.hamburger');
-    var mobileMenu = document.getElementById('mobile-menu');
-    if (burger && mobileMenu) {
-      burger.addEventListener('click', function () {
-        var open = mobileMenu.classList.toggle('open');
-        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-        burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      });
-      mobileMenu.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          mobileMenu.classList.remove('open');
-          burger.setAttribute('aria-expanded', 'false');
+        if (!endpoint) {
+          form.reset();
+          showStatus("You are on the waitlist. We will write when 2027 details are ready.", false);
+          return;
+        }
+
+        var payload = new FormData(form);
+        fetch(endpoint, {
+          method: "POST",
+          body: payload,
+          headers: { Accept: "application/json" }
+        }).then(function (response) {
+          if (!response.ok) throw new Error("Request failed");
+          form.reset();
+          showStatus("You are on the waitlist. We will write when 2027 details are ready.", false);
+        }).catch(function () {
+          showStatus("Something went wrong. Please try again in a moment.", true);
         });
       });
-    }
-  })();
-</script>
-
+    })();
+  </script>
 </body>
 </html>
